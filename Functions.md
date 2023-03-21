@@ -1,3 +1,5 @@
+<a id="top"></a>
+
 # Core Functions
 
 <!-- Page HTML do not touch -->
@@ -5,9 +7,11 @@
 
 ## Discord_Core_Create
 
+Initializes the Discord extension. If Discord is not running, it will:
 
-
-> __:information_source: NOTE__ A note that can have some text, etc.
+  1. Close your game
+  2. Open Discord
+  3. Attempt to re-open your game
 
 ### Syntax
 
@@ -15,24 +19,18 @@
 Discord_Core_Create(appId)
 ```
 
-
-
+|Argument|Type|Description|
+|---|---|---|
+|appId|[int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Application identifier|
 
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
-
+> N/A
 
 ### Example
 
 ```gml
-Discord_Core_Create(appId)
-```
-
-### Replaces
-
-```gml
-replaces_this_function()
+Discord_Core_Create(appId);
 ```
 
 <br />
@@ -44,9 +42,9 @@ replaces_this_function()
 
 ## Discord_Core_RunCallbacks
 
+Requests the extension instances to do work.
 
-
-> __:information_source: NOTE__ A note that can have some text, etc.
+> __:warning: IMPORTANT__ It is imperative that this function is called at regular intervals to ensure that all the services offered by the SDK function optimally.
 
 ### Syntax
 
@@ -54,24 +52,15 @@ replaces_this_function()
 Discord_Core_RunCallbacks()
 ```
 
-
-
-
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
-
+> N/A
 
 ### Example
 
 ```gml
-Discord_Core_RunCallbacks()
-```
-
-### Replaces
-
-```gml
-replaces_this_function()
+/// Step Event
+Discord_Core_RunCallbacks();
 ```
 
 <br />
@@ -85,35 +74,56 @@ replaces_this_function()
 
 ## Discord_Images_Fetch
 
-
-
-> __:information_source: NOTE__ A note that can have some text, etc.
+Prepares an image to later retrieve data about it.
 
 ### Syntax
 
 ```gml
-Discord_Images_Fetch()
+Discord_Images_Fetch(userId, size)
 ```
 
-
-
+|Argument|Type|Description|
+|---|---|---|
+|userId|[int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the user whose avatar you want to get.|
+|size|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The resolution at which you want the image (needs to be a power of 2)|
 
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
+> N/A
 
+### Triggers
+
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Images_Fetch`](Async_Event_Types#discord_images_fetch)
 
 ### Example
 
 ```gml
-Discord_Images_Fetch()
+// Create Event /////////////////////////////////////////////
+
+Discord_Images_Fetch(userId, 64)
+
+
+// Async Event /////////////////////////////////////////////
+
+if(async_load[?"result"] == Discord_OK)
+switch(async_load[?"type"])
+{
+    case "Discord_Images_Fetch":
+        
+        // If user ids don't match bail
+        if (userId != async_load[?"userId"]) exit;
+        
+        var buffer = async_load[?"buffer"]
+    
+        surf = surface_create(async_load[?"width"], async_load[?"height"])
+        buffer_set_surface(buffer, surf, 0)
+    
+        buffer_delete(buffer);
+        break;
+}
 ```
 
-### Replaces
-
-```gml
-replaces_this_function()
-```
+The above code will show a code example.
 
 <br />
 <br />
