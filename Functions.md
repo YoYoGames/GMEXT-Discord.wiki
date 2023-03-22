@@ -136,9 +136,7 @@ The above code will show a code example.
 
 ## Discord_Overlay_OpenActivityInvite
 
-
-
-> __:information_source: NOTE__ A note that can have some text, etc.
+Opens the overlay modal for sending game invitations to users, channels, and servers. If you do not have a valid activity with all the required fields, this call will error. See [Activity Action Field Requirements](https://discord.com/developers/docs/game-sdk/activities#activity-action-field-requirements) for the fields required to have join and spectate invites function properly.
 
 ### Syntax
 
@@ -146,25 +144,37 @@ The above code will show a code example.
 Discord_Overlay_OpenActivityInvite(activityActionType)
 ```
 
-
-
+|Argument|Type|Description|
+|---|---|---|
+|value|[Discord_ActivityActionType](Constants#discord_activityactiontype)|What type of invite to send|
 
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
-
+> N/A
 
 ### Example
 
 ```gml
-Discord_Overlay_OpenActivityInvite(activityActionType)
+Discord_Overlay_OpenActivityInvite();
 ```
 
-### Replaces
+The code sample above triggers an activity invite overlay that can be listened for inside an [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-replaces_this_function()
+if (async_load[? "type"] == "Discord_Overlay_OpenActivityInvite")
+{
+    if (async_load[? "result"] == 0)
+    {
+        show_debug_message("succeeded!");
+    }
+    else
+    {
+        show_debug_message("failed!");
+    }
+}
 ```
+
+The code above matches the response against the correct event **type** and logs the success of the task.
 
 <br />
 <br />
@@ -175,9 +185,7 @@ replaces_this_function()
 
 ## Discord_Overlay_IsEnabled
 
-
-
-> __:information_source: NOTE__ A note that can have some text, etc.
+Check whether the user has the overlay enabled or disabled. If the overlay is disabled, all the functionality in this manager will still work. The calls will instead focus the Discord client and show the modal there instead.
 
 ### Syntax
 
@@ -185,24 +193,14 @@ replaces_this_function()
 Discord_Overlay_IsEnabled()
 ```
 
-
-
-
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
-
+> [bool](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 ### Example
 
 ```gml
-Discord_Overlay_IsEnabled()
-```
-
-### Replaces
-
-```gml
-replaces_this_function()
+var _overlay_is_enabled = Discord_Overlay_IsEnabled();
 ```
 
 <br />
@@ -214,9 +212,7 @@ replaces_this_function()
 
 ## Discord_Overlay_IsLocked
 
-
-
-> __:information_source: NOTE__ A note that can have some text, etc.
+Check if the overlay is currently locked or unlocked.
 
 ### Syntax
 
@@ -224,24 +220,14 @@ replaces_this_function()
 Discord_Overlay_IsLocked()
 ```
 
-
-
-
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
-
+> [bool](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 ### Example
 
 ```gml
-Discord_Overlay_IsLocked()
-```
-
-### Replaces
-
-```gml
-replaces_this_function()
+var _overlay_is_locked = Discord_Overlay_IsLocked();
 ```
 
 <br />
@@ -253,9 +239,7 @@ replaces_this_function()
 
 ## Discord_Overlay_OpenGuildInvite
 
-
-
-> __:information_source: NOTE__ A note that can have some text, etc.
+Opens the overlay modal for joining a Discord guild, given its invite code.
 
 ### Syntax
 
@@ -263,25 +247,42 @@ replaces_this_function()
 Discord_Overlay_OpenGuildInvite(code)
 ```
 
-
-
+|Argument|Type|Description|
+|---|---|---|
+|code|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The server invitation code.|
 
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
+> N/A
 
+### Triggers
+
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Overlay_OpenGuildInvite`](Async_Event_Types#discord_overlay_openguildinvite)
 
 ### Example
 
 ```gml
-Discord_Overlay_OpenGuildInvite(code)
+identifier = Discord_Overlay_OpenGuildInvite();
 ```
 
-### Replaces
+The code sample above save the identifier that can be used inside an [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-replaces_this_function()
+if (async_load[? "type"] == "Discord_Overlay_OpenGuildInvite")
+if(async_load[? "identifier"] = identifier)
+{
+    if (async_load[? "status"] == EpicGames_Success)
+    {
+        show_debug_message(async_load[? "type"] + " succeeded!");
+    }
+    else
+    {
+         show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"])
+    }
+}
 ```
+
+The code above matches the response against the correct event **type** and logs the success of the task.
 
 <br />
 <br />
@@ -292,9 +293,7 @@ replaces_this_function()
 
 ## Discord_Overlay_OpenVoiceSettings
 
-
-
-> __:information_source: NOTE__ A note that can have some text, etc.
+Opens the overlay widget for voice settings for the currently connected application. These settings are unique to each user within the context of your application. That means that a user can have different favorite voice settings for each of their games!
 
 ### Syntax
 
@@ -302,25 +301,43 @@ replaces_this_function()
 Discord_Overlay_OpenVoiceSettings()
 ```
 
-
-
-
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
+> N/A
 
+### Triggers
+
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [Discord_Application_GetOAuth2Token](Async_Event_Types#discord_application_getoauth2token)
+
+|Key|Type|Description|
+|---|---|---|
+|result|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Result code of the async request|
+|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|"Discord_Application_GetOAuth2Token"|
 
 ### Example
 
 ```gml
-Discord_Overlay_OpenVoiceSettings()
+identifier = Discord_Overlay_OpenVoiceSettings();
 ```
 
-### Replaces
+The code sample above save the identifier that can be used inside an [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-replaces_this_function()
+if (async_load[? "type"] == "Discord_Overlay_OpenVoiceSettings")
+if(async_load[? "identifier"] = identifier)
+{
+    if (async_load[? "status"] == EpicGames_Success)
+    {
+        show_debug_message(async_load[? "type"] + " succeeded!");
+    }
+    else
+    {
+         show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"])
+    }
+}
 ```
+
+The code above matches the response against the correct event **type** and logs the success of the task.
 
 <br />
 <br />
@@ -331,35 +348,55 @@ replaces_this_function()
 
 ## Discord_Overlay_SetLocked
 
-
-
-> __:information_source: NOTE__ A note that can have some text, etc.
+Locks or unlocks input in the overlay. Calling `SetLocked(true)` will also close any modals in the overlay or in-app from things like IAP purchase flows and disallow input.
 
 ### Syntax
 
 ```gml
-Discord_Overlay_SetLocked(locked)
+Discord_Overlay_SetLocked(value)
 ```
 
-
-
+|Argument|Type|Description|
+|---|---|---|
+|value|[bool](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|`true`: locked or `false`: unlocked|
 
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
+> [real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
+### Triggers
+
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [](Async_Event_Types#discord_overlay_setlocked)
+
+|Key|Type|Description|
+|---|---|---|
+|id|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|"Discord_Overlay_SetLocked"|
 
 ### Example
 
 ```gml
-Discord_Overlay_SetLocked(locked)
+identifier = Discord_Overlay_SetLocked();
 ```
 
-### Replaces
+The code sample above save the identifier that can be used inside an [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-replaces_this_function()
+if (async_load[? "type"] == "Discord_Overlay_SetLocked")
+if(async_load[? "identifier"] = identifier)
+{
+    if (async_load[? "status"] == EpicGames_Success)
+    {
+        show_debug_message(async_load[? "type"] + " succeeded!");
+    }
+    else
+    {
+         show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"])
+    }
+}
 ```
+
+The code above matches the response against the correct event **type** and logs the success of the task.
 
 <br />
 <br />
@@ -372,9 +409,7 @@ replaces_this_function()
 
 ## Discord_Relationships_Filter
 
-
-
-> __:information_source: NOTE__ A note that can have some text, etc.
+This function performs a query over the relationships of the current user selection only the ones that match the given type.
 
 ### Syntax
 
@@ -382,24 +417,30 @@ replaces_this_function()
 Discord_Relationships_Filter(type)
 ```
 
-
-
+|Argument|Type|Description|
+|---|---|---|
+|type|[Discord_RelationshipType](Constants#discord_relationshiptype)|The type of relationship to filter when performing the query|
 
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
-
+> N/A
 
 ### Example
 
 ```gml
-Discord_Relationships_Filter(type)
-```
-
-### Replaces
-
-```gml
-replaces_this_function()
+Discord_Relationship_Filter(Discord_RelationshipType_Friend);
+count = Discord_Relationships_Count();
+for(var a = 0 ; a < count ; a++)
+{
+    var struct = Discord_Relationships_GetAt(a);
+    type = struct.type;
+    username = struct.username;
+    avatar = struct.avatar;
+    id = struct.id;
+    bot = struct.bot;
+    discriminator = struct.discriminator;
+    //Do something each loop with this information..
+}
 ```
 
 <br />
@@ -411,9 +452,7 @@ replaces_this_function()
 
 ## Discord_Relationships_Count
 
-
-
-> __:information_source: NOTE__ A note that can have some text, etc.
+Get the number of relationships that match your previous query.
 
 ### Syntax
 
@@ -421,24 +460,27 @@ replaces_this_function()
 Discord_Relationships_Count()
 ```
 
-
-
-
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
+> [real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 
 ### Example
 
 ```gml
-Discord_Relationships_Count()
-```
-
-### Replaces
-
-```gml
-replaces_this_function()
+Discord_Relationships_Filter(Discord_Relationship_Filter_Friend);
+count = Discord_Relationships_Count();
+for(var a = 0 ; a < count ; a++)
+{
+    var struct = Discord_Relationships_GetAt(a);
+    type = struct.type;
+    username = struct.username;
+    avatar = struct.avatar;
+    id = struct.id;
+    bot = struct.bot;
+    discriminator = struct.discriminator;
+    //Do something each loop with this information..
+}
 ```
 
 <br />
@@ -450,9 +492,7 @@ replaces_this_function()
 
 ## Discord_Relationships_Get
 
-
-
-> __:information_source: NOTE__ A note that can have some text, etc.
+Get the relationship between the current user and a given user by id.
 
 ### Syntax
 
@@ -460,24 +500,24 @@ replaces_this_function()
 Discord_Relationships_Get(userId)
 ```
 
-
-
+|Argument|Type|Description|
+|---|---|---|
+|userId|[int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|User identifier|
 
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
-
+> [Relationship](Structures#relationship) struct
 
 ### Example
 
 ```gml
-Discord_Relationships_Get(userId)
-```
-
-### Replaces
-
-```gml
-replaces_this_function()
+var struct = Discord_Relationships_getAt(userId);
+type = struct.type;
+username = struct.username;
+avatar = struct.avatar;
+userId = struct.userId;
+bot = struct.bot;
+discriminator = struct.discriminator;
 ```
 
 <br />
@@ -489,9 +529,9 @@ replaces_this_function()
 
 ## Discord_Relationships_GetAt
 
+Get the relationship at a given index when iterating over a list of relationships.
 
-
-> __:information_source: NOTE__ A note that can have some text, etc.
+> __:warning: REQUIRES__ This function requires a previous call the function [Discord_Relationships_Filter](#discord_relationships_filter).
 
 ### Syntax
 
@@ -499,24 +539,31 @@ replaces_this_function()
 Discord_Relationships_GetAt(index)
 ```
 
-
-
+|Argument|Type|Description|
+|---|---|---|
+|indx|[int](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Index of the relationship|
 
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
-
+> [Relationship](Structures#relationship) struct
 
 ### Example
 
 ```gml
-Discord_Relationships_GetAt(index)
-```
-
-### Replaces
-
-```gml
-replaces_this_function()
+Discord_Relationships_Filter(Discord_RelationshipType_Friend);
+count = Discord_Relationship_Count()
+for(var a = 0 ; a < count ; a++)
+{
+    var struct = Discord_Relationship_GetAt(a)
+    type = struct.type
+    username = struct.username
+    avatar = struct.avatar
+    userId = struct.id
+    bot = struct.bot
+    discriminator = struct.discriminator
+   
+    //Do something each loop with this information..
+}
 ```
 
 <br />
@@ -530,9 +577,7 @@ replaces_this_function()
 
 ## Discord_Users_GetCurrentUser
 
-
-
-> __:information_source: NOTE__ A note that can have some text, etc.
+Fetch information about the currently connected user account.
 
 ### Syntax
 
@@ -540,24 +585,18 @@ replaces_this_function()
 Discord_Users_GetCurrentUser()
 ```
 
-
-
-
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
-
+> [User](Structures#user)
 
 ### Example
 
 ```gml
-Discord_Users_GetCurrentUser()
-```
-
-### Replaces
-
-```gml
-replaces_this_function()
+struct = Discord_User_GetCurrentUser();
+username = struct.username;
+bot = struct.bot;
+userId = struct.userId;
+discriminator = struct.discriminator;
 ```
 
 <br />
@@ -569,9 +608,7 @@ replaces_this_function()
 
 ## Discord_Users_GetCurrentUserPremiumType
 
-
-
-> __:information_source: NOTE__ A note that can have some text, etc.
+Get the [PremiumType](Constants#discord_premiumtype) for the currently connected user.
 
 ### Syntax
 
@@ -579,24 +616,27 @@ replaces_this_function()
 Discord_Users_GetCurrentUserPremiumType()
 ```
 
-
-
-
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
-
+> [Discord_PremiumType](Constants#discord_premiumtype)
 
 ### Example
 
 ```gml
-Discord_Users_GetCurrentUserPremiumType()
-```
+switch(Discord_User_GetCurrentUserPremiumType())
+{
+   case Discord_PremiumType_None:
+       show_debug_message("User is not a Nitro subscriber");
+   break;
 
-### Replaces
+   case Discord_PremiumType_Tier1:
+       show_debug_message("User has Nitro Classic");
+   break;
 
-```gml
-replaces_this_function()
+   case Discord_PremiumType_Tier2:
+       show_debug_message("User has Nitro");
+   break;
+}
 ```
 
 <br />
@@ -608,9 +648,9 @@ replaces_this_function()
 
 ## Discord_Users_GetUser
 
+Get user information for a given id.
 
-
-> __:information_source: NOTE__ A note that can have some text, etc.
+This is an asynchronous function that will trigger the [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished, after which you can use the following functions.
 
 ### Syntax
 
@@ -618,25 +658,42 @@ replaces_this_function()
 Discord_Users_GetUser(userId)
 ```
 
-
-
+|Argument|Type|Description|
+|---|---|---|
+|userId|[int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Identifier of the user|
 
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
+> N/A
 
+### Triggers
+
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_User_GetUser`](Async_Event_Types#discord_users_getuser)
 
 ### Example
 
 ```gml
-Discord_Users_GetUser(userId)
+Discord_Users_GetUser(userId);
 ```
 
-### Replaces
+The code sample above save the identifier that can be used inside an [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-replaces_this_function()
+if (async_load[? "type"] == "Discord_User_GetUser")
+{
+    if (async_load[? "result"] == Discord_OK)
+    {
+        show_debug_message(async_load[? "type"] + " succeeded!");
+        show_debug_message(async_load[? "user"]);
+    }
+    else
+    {
+        show_debug_message(async_load[? "type"] + " failed!");
+    }
+}
 ```
+
+The code above matches the response against the correct event **type** and logs the success of the task.
 
 <br />
 <br />
@@ -647,9 +704,7 @@ replaces_this_function()
 
 ## Discord_Users_SetCurrentUsername
 
-
-
-> __:information_source: NOTE__ A note that can have some text, etc.
+Set the current user's username information.
 
 ### Syntax
 
@@ -657,25 +712,21 @@ replaces_this_function()
 Discord_Users_SetCurrentUsername(name)
 ```
 
-
-
+|Argument|Type|Description|
+|---|---|---|
+|username|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The new username to be applied to the current user.|
 
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
-
+> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 ### Example
 
 ```gml
-Discord_Users_SetCurrentUsername(name)
+Discord_User_SetCurrentUsername("SuperUser");
 ```
 
-### Replaces
-
-```gml
-replaces_this_function()
-```
+The code sample above will update the current user's username.
 
 <br />
 <br />
@@ -688,9 +739,13 @@ replaces_this_function()
 
 ## Discord_Activities_UpdateActivity
 
+Sets a user's presence in Discord to a new activity.
 
+This is an asynchronous function that will trigger the [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished, after which you can use the following functions.
 
-> __:information_source: NOTE__ A note that can have some text, etc.
+> __:information_source: INFO__ It is possible for users to hide their presence on Discord (User Settings -> Game Activity). Presence set through this SDK may not be visible when this setting is toggled off.
+
+> __:warning: IMPORTANT__ This has a rate limit of 5 updates per 20 seconds.
 
 ### Syntax
 
@@ -700,25 +755,47 @@ Discord_Activities_UpdateActivity(activityData)
 
 |Argument|Type|Description|
 |---|---|---|
-|activityData|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Description|
-
+|activityData|[ActivityData](Structures#activitydata) [struct](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm)|The data to be applied to the users activity (see table below for allowed members)|
 
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
+> N/A
 
+### Triggers
+
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Activities_UpdateActivity`](Async_Event_Types#discord_activities_updateactivity)
 
 ### Example
 
 ```gml
-Discord_Activities_UpdateActivity(activityData)
+Discord_Activity_UpdateActivity({
+   state: "Creating Games",
+   type: Discord_Activity_Type_Playing,
+   details: "Details...",
+   smallImage: "mySmallImageName",
+   smallText: "mySmallText",
+   largeImage: "myLargeImageName",
+   largeText: "myLargeText"
+});
 ```
 
-### Replaces
+The code sample above save the identifier that can be used inside an [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-replaces_this_function()
+if (async_load[? "type"] == "Discord_Activity_UpdateActivity")
+{
+    if (async_load[? "result"] == Discord_OK)
+    {
+        show_debug_message(async_load[? "type"] + " succeeded!");
+    }
+    else
+    {
+        show_debug_message(async_load[? "type"] + " failed!");
+    }
+}
 ```
+
+The code above matches the response against the correct event **type** and logs the success of the task.
 
 <br />
 <br />
@@ -729,9 +806,9 @@ replaces_this_function()
 
 ## Discord_Activities_AcceptInvite
 
+Accepts a game invitation from a given userId.
 
-
-> __:information_source: NOTE__ A note that can have some text, etc.
+This is an asynchronous function that will trigger the [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished, after which you can use the following functions.
 
 ### Syntax
 
@@ -739,25 +816,25 @@ replaces_this_function()
 Discord_Activities_AcceptInvite(userId)
 ```
 
-
-
+|Argument|Type|Description|
+|---|---|---|
+|userId|[int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the user who invited you|
 
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
+> N/A
 
+### Triggers
+
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Activities_AcceptInvite`](Async_Event_Types#discord_activities_acceptinvite)
 
 ### Example
 
 ```gml
-Discord_Activities_AcceptInvite(userId)
+Discord_Activities_AcceptInvite(userId);
 ```
 
-### Replaces
-
-```gml
-replaces_this_function()
-```
+The above code will show a code example.
 
 <br />
 <br />
@@ -768,9 +845,9 @@ replaces_this_function()
 
 ## Discord_Activities_ClearActivity
 
+Clears a user's presence in Discord to make it show nothing.
 
-
-> __:information_source: NOTE__ A note that can have some text, etc.
+This is an asynchronous function that will trigger the [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished, after which you can use the following functions.
 
 ### Syntax
 
@@ -778,25 +855,21 @@ replaces_this_function()
 Discord_Activities_ClearActivity()
 ```
 
-
-
-
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
+> N/A
 
+### Triggers
+
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Activities_ClearActivity`](Async_Event_Types#discord_activities_clearactivity)
 
 ### Example
 
 ```gml
-Discord_Activities_ClearActivity()
+Discord_Activities_ClearActivity();
 ```
 
-### Replaces
-
-```gml
-replaces_this_function()
-```
+The above code will show a code example.
 
 <br />
 <br />
@@ -807,35 +880,35 @@ replaces_this_function()
 
 ## Discord_Activities_SendInvite
 
-
-
-> __:information_source: NOTE__ A note that can have some text, etc.
+Sends a game invite to a given user. If you do not have a valid activity with all the required fields, this call will error. See [Activity Action Field Requirements](https://discord.com/developers/docs/game-sdk/activities#activity-action-field-requirements) for the fields required to have join and spectate invites function properly.
 
 ### Syntax
 
 ```gml
-Discord_Activities_SendInvite(userId,type,content)
+Discord_Activities_SendInvite(userId, type, content)
 ```
 
-
-
+|Argument|Type|Description|
+|---|---|---|
+|userId|[int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the id of the user to invite|
+|type|[ActivityActionType](Constants#discord_activityactiontype)|marks the invite as an invitation to join or spectate|
+|content|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|a message to send along with the invite|
 
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
+> N/A
 
+### Triggers
+
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Activities_SendInvite`](Async_Event_Types#)
 
 ### Example
 
 ```gml
-Discord_Activities_SendInvite(userId,type,content)
+Discord_Activities_SendInvite(otherUserId, Discord_ActivityActionType_Join, "Come join my awesome game!")
 ```
 
-### Replaces
-
-```gml
-replaces_this_function()
-```
+The above code will show a code example.
 
 <br />
 <br />
@@ -846,9 +919,9 @@ replaces_this_function()
 
 ## Discord_Activities_SendRequestReply
 
+Sends a reply to an Ask to Join request.
 
-
-> __:information_source: NOTE__ A note that can have some text, etc.
+This is an asynchronous function that will trigger the [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished, after which you can use the following functions.
 
 ### Syntax
 
@@ -856,25 +929,21 @@ replaces_this_function()
 Discord_Activities_SendRequestReply(userId,requestReply)
 ```
 
-
-
-
 ### Returns
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm) Description
+> N/A
 
+### Triggers
+
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Activities_SendRequestReply`](Async_Event_Types#discord_activities_sendrequestreply)
 
 ### Example
 
 ```gml
-Discord_Activities_SendRequestReply(userId,requestReply)
+Discord_Activities_SendRequestReply(otherUserId, Discord_ActivityJoinRequestReply_Yes);
 ```
 
-### Replaces
-
-```gml
-replaces_this_function()
-```
+The above code will show a code example.
 
 <br />
 <br />

@@ -37,3 +37,32 @@ The Relationship structure returned by the following functions:
 |type|[Discord_RelationshipType](Constants#discord_relationshiptype)|The username of the user, which is the name displayed on their profile and in chat messages.|
 |user|User|The user the relationship is for.|
 |presence|
+
+## User
+
+This extension has functions that return a data structure containing information about a Discord user.
+
+  * [`Discord_User_GetCurrentUser`](Functions#discord_users_getcurrentuser)
+  * [`Discord_User_GetCurrentUser`](Functions#discord_users_getuser)
+  * [`Discord_Relationship_GetAt`](Functions#discord_relationships_getat)
+  * [`Discord_Relationship_Get`](Functions#discord_relationships_get)
+
+|Field|Type|Description|
+|---|---|---|
+|userId|[int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique ID assigned to the user by Discord.|
+|username|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The username of the user, which is the name displayed on their profile and in chat messages.|
+|discriminator|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The four-digit number that appears after the username, used to distinguish between users with the same username.|
+|avatar|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The hash of the user's avatar image.|
+|bot|[bool](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|A boolean value indicating whether the user is a bot account or a human user.|
+
+## ActivityData
+
+|Field|Type|Description|
+|---|---|---|
+|state|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The state of the user activity.|
+|type|[ActivityType](Constants#discord_activitytype)|The type of the user activity.|
+|details|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The details of the user activity.|
+|smallImage|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's small image asset value (see [Activity Asset Image](https://discord.com/developers/docs/topics/gateway-events#activity-object-activity-asset-image)).|
+|smallText|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's small image tooltip.|
+|largeImage|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's larger image asset value (see [Activity Asset Image](https://discord.com/developers/docs/topics/gateway-events#activity-object-activity-asset-image)).|
+|largeText|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's larger image tooltip.|
