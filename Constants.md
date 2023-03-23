@@ -7,32 +7,6 @@
 <br />
 <br />
 
-## Discord_ActivityType
-
-To be used with [`Discord_Activities_UpdateActivity`](Functions#discord_activities_updateactivity)
-
-|Constant|Value|Description|
-|---|---|---|
-|Discord_ActivityType_Playing|0|Represents the playing activity type; useful when user is playing games.|
-|Discord_ActivityType_Streaming|1|Represents the streaming activity type; useful when user is streaming on discord, twitch or other platforms.|
-|Discord_ActivityType_Listening|2|Represents the listening activity type; useful when user is listening to music on spotify or other platforms.|
-|Discord_ActivityType_Watching|3|Represents the watching activity type; useful when user is watching their favorite shows.|
-|Discord_ActivityType_Custom|4|Represents any custom activity type|
-|Discord_ActivityType_Competing|5|Represents the competing activity type|
-
-<br />
-<br />
-
-## Discord_ActivityActionType
-
-|Constant|Value|Description|
-|---|---|---|
-|Discord_ActivityActionType_Join|1|Represents the action of joining an activity.|
-|Discord_ActivityActionType_Spectate|2|Represents the action of spectating an activity.|
-
-<br />
-<br />
-
 ## Discord_RelationshipType
 
 |Constant|Value|Description|
@@ -60,15 +34,3 @@ The PremiumType enum describes the type of Nitro subscription a user has. It has
 
 <br />
 <br />
-
-## Discord_ActivityJoinRequestReply
-
-|Constant|Value|Description|
-|---|---|---|
-|Discord_ActivityJoinRequestReply_No|0|Do not join|
-|Discord_ActivityJoinRequestReply_Yes|1|Join|
-|Discord_ActivityJoinRequestReply_Ignore|2|Ignore the join request|
-
-<br />
-<br />
-
