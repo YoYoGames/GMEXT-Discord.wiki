@@ -1,6 +1,16 @@
 <a id="top"></a>
 
-# Overlay Functions
+# Overlay
+
+## Functions
+
+
+
+## Async Event Types
+
+
+
+# Functions
 
 <!-- Page HTML do not touch -->
 <a /><p align="right">[Back To Top](#top)</p>
@@ -17,7 +27,7 @@ Discord_Overlay_OpenActivityInvite(activityActionType)
 
 |Argument|Type|Description|
 |---|---|---|
-|value|[Discord_ActivityActionType](Constants#discord_activityactiontype)|What type of invite to send|
+|value|[Discord_ActivityActionType](Activities#discord_activityactiontype)|What type of invite to send|
 
 ### Returns
 
@@ -26,7 +36,7 @@ Discord_Overlay_OpenActivityInvite(activityActionType)
 ### Example
 
 ```gml
-Discord_Overlay_OpenActivityInvite();
+Discord_Overlay_OpenActivityInvite(Discord_ActivityActionType_Spectate);
 ```
 
 The code sample above triggers an activity invite overlay that can be listened for inside an [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
@@ -34,7 +44,7 @@ The code sample above triggers an activity invite overlay that can be listened f
 ```gml
 if (async_load[? "type"] == "Discord_Overlay_OpenActivityInvite")
 {
-    if (async_load[? "result"] == 0)
+    if (async_load[? "result"] == Discord_OK)
     {
         show_debug_message("succeeded!");
     }
@@ -128,7 +138,7 @@ Discord_Overlay_OpenGuildInvite(code)
 
 ### Triggers
 
-> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Overlay_OpenGuildInvite`](Async_Event_Types#discord_overlay_openguildinvite)
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Overlay_OpenGuildInvite`](#discord_overlay_openguildinvite-1)
 
 ### Example
 
@@ -140,15 +150,15 @@ The code sample above save the identifier that can be used inside an [Async Soc
 
 ```gml
 if (async_load[? "type"] == "Discord_Overlay_OpenGuildInvite")
-if(async_load[? "identifier"] = identifier)
+if(async_load[? "identifier"] == identifier)
 {
-    if (async_load[? "status"] == EpicGames_Success)
+    if (async_load[? "status"] == Discord_OK)
     {
         show_debug_message(async_load[? "type"] + " succeeded!");
     }
     else
     {
-         show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"])
+         show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
     }
 }
 ```
@@ -178,7 +188,7 @@ Discord_Overlay_OpenVoiceSettings()
 
 ### Triggers
 
-> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [Discord_Application_GetOAuth2Token](Async_Event_Types#discord_application_getoauth2token)
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [Discord_Application_GetOAuth2Token](#discord_application_getoauth2token)
 
 |Key|Type|Description|
 |---|---|---|
@@ -195,15 +205,15 @@ The code sample above save the identifier that can be used inside an [Async Soc
 
 ```gml
 if (async_load[? "type"] == "Discord_Overlay_OpenVoiceSettings")
-if(async_load[? "identifier"] = identifier)
+if (async_load[? "identifier"] == identifier)
 {
-    if (async_load[? "status"] == EpicGames_Success)
+    if (async_load[? "status"] == Discord_OK)
     {
         show_debug_message(async_load[? "type"] + " succeeded!");
     }
     else
     {
-         show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"])
+         show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
     }
 }
 ```
@@ -219,7 +229,7 @@ The code above matches the response against the correct event **type** and log
 
 ## Discord_Overlay_SetLocked
 
-Locks or unlocks input in the overlay. Calling `SetLocked(true)` will also close any modals in the overlay or in-app from things like IAP purchase flows and disallow input.
+Locks or unlocks input in the overlay. Calling `Discord_Overlay_SetLocked(true)` will also close any modals in the overlay or in-app from things like IAP purchase flows and disallow input.
 
 ### Syntax
 
@@ -237,12 +247,7 @@ Discord_Overlay_SetLocked(value)
 
 ### Triggers
 
-> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [](Async_Event_Types#discord_overlay_setlocked)
-
-|Key|Type|Description|
-|---|---|---|
-|id|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|"Discord_Overlay_SetLocked"|
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Overlay_SetLocked`](#discord_overlay_setlocked-1)
 
 ### Example
 
@@ -254,15 +259,15 @@ The code sample above save the identifier that can be used inside an [Async Soc
 
 ```gml
 if (async_load[? "type"] == "Discord_Overlay_SetLocked")
-if(async_load[? "identifier"] = identifier)
+if (async_load[? "identifier"] == identifier)
 {
-    if (async_load[? "status"] == EpicGames_Success)
+    if (async_load[? "status"] == Discord_OK)
     {
         show_debug_message(async_load[? "type"] + " succeeded!");
     }
     else
     {
-         show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"])
+         show_debug_message(async_load[? "type"] + " failed: " + async_load[? "status_message"]);
     }
 }
 ```
@@ -270,4 +275,46 @@ if(async_load[? "identifier"] = identifier)
 The code above matches the response against the correct event **type** and logs the success of the task.
 
 <br />
+<br />
+
+# Async Event Types
+
+<!-- Page HTML do not touch -->
+<a /><p align="right">[Back To Top](#top)</p>
+
+## Discord_Overlay_OpenGuildInvite
+
+|Key|Type|Description|
+|---|---|---|
+|result|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Result code of the async request|
+|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|"Discord_Overlay_OpenGuildInvite"|
+
+<br />
+
+---
+
+<!-- Page HTML do not touch -->
+<a /><p align="right">[Back To Top](#top)</p>
+
+## Discord_Application_GetOAuth2Token
+
+|Key|Type|Description|
+|---|---|---|
+|result|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Result code of the async request|
+|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|"Discord_Application_GetOAuth2Token"|
+
+<br />
+
+---
+
+<!-- Page HTML do not touch -->
+<a /><p align="right">[Back To Top](#top)</p>
+
+## Discord_Overlay_SetLocked
+
+|Key|Type|Description|
+|---|---|---|
+|id|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|"Discord_Overlay_SetLocked"|
+
 <br />

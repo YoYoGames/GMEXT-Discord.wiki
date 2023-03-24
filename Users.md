@@ -1,6 +1,16 @@
 <a id="top"></a>
 
-# Users Functions
+# Users
+
+## Functions
+
+
+
+## Data Types
+
+
+
+# Functions
 
 <!-- Page HTML do not touch -->
 <a /><p align="right">[Back To Top](#top)</p>
@@ -162,3 +172,51 @@ The code sample above will update the current user's username.
 <br />
 
 ---
+
+# Data Types
+
+## User
+
+This extension has functions that return a data structure containing information about a Discord user.
+
+  * [`Discord_User_GetCurrentUser`](#discord_users_getcurrentuser)
+  * [`Discord_User_GetCurrentUser`](#discord_users_getuser)
+  * [`Discord_Relationship_GetAt`](Relationships#discord_relationships_getat)
+  * [`Discord_Relationship_Get`](Relationships#discord_relationships_get)
+
+|Field|Type|Description|
+|---|---|---|
+|userId|[int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique ID assigned to the user by Discord.|
+|username|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The username of the user, which is the name displayed on their profile and in chat messages.|
+|discriminator|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The four-digit number that appears after the username, used to distinguish between users with the same username.|
+|avatar|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The hash of the user's avatar image.|
+|bot|[bool](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|A boolean value indicating whether the user is a bot account or a human user.|
+
+
+## Presence
+
+The Presence struct contains information about a user's current online status and activity.
+
+|Field|Type|Description|
+|---|---|---|
+|Status||The user's current online status.|
+|Activity||The user's current activity, if any.|
+
+<br />
+<br />
+
+# Constants
+
+## Discord_PremiumType
+
+The PremiumType enum describes the type of Nitro subscription a user has. It has the following values and descriptions: 
+
+|Constant|Value|Description|
+|---|---|---|
+|Discord_PremiumType_None|0|Not a Nitro subscriber|
+|Discord_PremiumType_Tier1|1|Nitro Classic subscriber|
+|Discord_PremiumType_Tier2|2|Nitro subscriber|
+|Discord_PremiumType_Tier3|3|Nitro Basic subscriber (formerly Nitro)|
+
+<br />
+<br />

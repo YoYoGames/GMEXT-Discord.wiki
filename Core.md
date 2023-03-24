@@ -1,6 +1,20 @@
 <a id="top"></a>
 
-# Core Functions
+# Core
+
+## Functions
+
+* [`Discord_Core_Create`](#discord_core_create)
+* [`Discord_Core_RunCallbacks`](#discord_core_runcallbacks)
+
+## Constants
+
+* [`Discord_OK`](#discord_ok)
+
+<br />
+<br />
+
+# Functions
 
 <!-- Page HTML do not touch -->
 <a /><p align="right">[Back To Top](#top)</p>
@@ -62,6 +76,20 @@ Discord_Core_RunCallbacks()
 /// Step Event
 Discord_Core_RunCallbacks();
 ```
+
+<br />
+<br />
+
+# Constants
+
+<!-- Page HTML do not touch -->
+<a /><p align="right">[Back To Top](#top)</p>
+
+## Discord_OK
+
+|Constant|Value|Description|
+|---|---|---|
+|Discord_OK|0|A constant that indicates that the result is OK.|
 
 <br />
 <br />

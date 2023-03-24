@@ -33,6 +33,9 @@
 * [`Discord_ActivityActionType`](#discord_activityactiontype)
 * [`Discord_ActivityJoinRequestReply`](#discord_activityjoinrequestreply)
 
+<br />
+<br />
+
 # Functions
 
 <!-- Page HTML do not touch -->
