@@ -1,13 +1,5 @@
 # Structures
 
-## Activity
-
-The Activity struct contains information about a user's current activity, including the application ID, name of the application, current party status, what the player is currently doing, timestamps, assets to display on the player's profile, party information, and secret passwords for joining and spectating the player's game.
-
-|Field|Type|Description|
-|---|---|---|
-||||
-
 ## Presence
 
 The Presence struct contains information about a user's current online status and activity.
@@ -54,15 +46,3 @@ This extension has functions that return a data structure containing information
 |discriminator|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The four-digit number that appears after the username, used to distinguish between users with the same username.|
 |avatar|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The hash of the user's avatar image.|
 |bot|[bool](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|A boolean value indicating whether the user is a bot account or a human user.|
-
-## ActivityData
-
-|Field|Type|Description|
-|---|---|---|
-|state|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The state of the user activity.|
-|type|[ActivityType](Constants#discord_activitytype)|The type of the user activity.|
-|details|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The details of the user activity.|
-|smallImage|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's small image asset value (see [Activity Asset Image](https://discord.com/developers/docs/topics/gateway-events#activity-object-activity-asset-image)).|
-|smallText|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's small image tooltip.|
-|largeImage|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's larger image asset value (see [Activity Asset Image](https://discord.com/developers/docs/topics/gateway-events#activity-object-activity-asset-image)).|
-|largeText|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's larger image tooltip.|

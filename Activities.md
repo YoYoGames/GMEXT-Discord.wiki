@@ -21,6 +21,7 @@
 ## Data Types
 
 * [`Activity`](#activity)
+* [`ActivityData`](#activitydata)
 * [`ActivityTimestamps`](#activitytimestamps)
 * [`ActivityAssets`](#activityassets)
 * [`ActivityParty`](#activityparty)
@@ -55,7 +56,7 @@ Discord_Activities_UpdateActivity(activityData)
 
 |Argument|Type|Description|
 |---|---|---|
-|activityData|[ActivityData](Structures#activitydata) [struct](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm)|The data to be applied to the users activity (see table below for allowed members)|
+|activityData|[ActivityData](#activitydata) [struct](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm)|The data to be applied to the user's activity|
 
 ### Returns
 
@@ -63,7 +64,7 @@ Discord_Activities_UpdateActivity(activityData)
 
 ### Triggers
 
-> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Activities_UpdateActivity`](Async_Event_Types#discord_activities_updateactivity)
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Activities_UpdateActivity`](#discord_activities_updateactivity)
 
 ### Example
 
@@ -79,7 +80,7 @@ Discord_Activity_UpdateActivity({
 });
 ```
 
-The code sample above save the identifier that can be used inside an [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+The code sample above saves the identifier that can be used inside an [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
 if (async_load[? "type"] == "Discord_Activity_UpdateActivity")
@@ -126,7 +127,7 @@ Discord_Activities_AcceptInvite(userId)
 
 ### Triggers
 
-> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Activities_AcceptInvite`](Async_Event_Types#discord_activities_acceptinvite)
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Activities_AcceptInvite`](#discord_activities_acceptinvite)
 
 ### Example
 
@@ -169,8 +170,6 @@ Discord_Activities_ClearActivity()
 Discord_Activities_ClearActivity();
 ```
 
-The above code will show a code example.
-
 <br />
 <br />
 
@@ -200,15 +199,13 @@ Discord_Activities_SendInvite(userId, type, content)
 
 ### Triggers
 
-> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Activities_SendInvite`](Async_Event_Types#)
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Activities_SendInvite`](#discord_activities_sendinvite-1)
 
 ### Example
 
 ```gml
 Discord_Activities_SendInvite(otherUserId, Discord_ActivityActionType_Join, "Come join my awesome game!")
 ```
-
-The above code will show a code example.
 
 <br />
 <br />
@@ -226,7 +223,7 @@ This is an asynchronous function that will trigger the [Async Social Event](http
 ### Syntax
 
 ```gml
-Discord_Activities_SendRequestReply(userId,requestReply)
+Discord_Activities_SendRequestReply(userId, requestReply)
 ```
 
 ### Returns
@@ -235,15 +232,13 @@ Discord_Activities_SendRequestReply(userId,requestReply)
 
 ### Triggers
 
-> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Activities_SendRequestReply`](Async_Event_Types#discord_activities_sendrequestreply)
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Activities_SendRequestReply`](#discord_activities_sendrequestreply)
 
 ### Example
 
 ```gml
 Discord_Activities_SendRequestReply(otherUserId, Discord_ActivityJoinRequestReply_Yes);
 ```
-
-The above code will show a code example.
 
 <br />
 <br />
@@ -259,10 +254,9 @@ The above code will show a code example.
 
 |Key|Datatype|Description|
 |---|---|---|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|"[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)"|
+|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|"Discord_Activities_UpdateActivity"|
 |result|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Result code of the async request.|
 |success|[bool](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the current request was successful or not.|
-
 
 <br />
 
@@ -325,6 +319,18 @@ The above code will show a code example.
 |success|[bool](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the current request was successful or not.|
 
 # Data Types
+
+## ActivityData
+
+|Field|Type|Description|
+|---|---|---|
+|state|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The state of the user activity.|
+|type|[ActivityType](Constants#discord_activitytype)|The type of the user activity.|
+|details|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The details of the user activity.|
+|smallImage|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's small image asset value (see [Activity Asset Image](https://discord.com/developers/docs/topics/gateway-events#activity-object-activity-asset-image)).|
+|smallText|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's small image tooltip.|
+|largeImage|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's larger image asset value (see [Activity Asset Image](https://discord.com/developers/docs/topics/gateway-events#activity-object-activity-asset-image)).|
+|largeText|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's larger image tooltip.|
 
 ## Activity
 
