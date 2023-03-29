@@ -4,11 +4,23 @@
 
 ## Functions
 
-
+* [`Discord_Users_GetCurrentUser`](#discord_users_getcurrentuser)
+* [`Discord_Users_GetCurrentUserPremiumType`](#discord_users_getcurrentuserpremiumtype)
+* [`Discord_Users_GetUser`](#discord_users_getuser)
+* [`Discord_Users_SetCurrentUsername`](#discord_users_setcurrentusername)
 
 ## Data Types
 
+* [`User`](#user)
+* [`Presence`](#presence)
 
+## Async Event TYpes
+
+* [`Discord_Users_GetUser`](#discord_users_getuser-1)
+
+## Constants
+
+* [`Discord_PremiumType`](#discord_premiumtype)
 
 # Functions
 
@@ -27,7 +39,7 @@ Discord_Users_GetCurrentUser()
 
 ### Returns
 
-> [User](Structures#user)
+> [User](#user)
 
 ### Example
 
@@ -48,7 +60,7 @@ discriminator = struct.discriminator;
 
 ## Discord_Users_GetCurrentUserPremiumType
 
-Get the [PremiumType](Constants#discord_premiumtype) for the currently connected user.
+Get the [PremiumType](#discord_premiumtype) for the currently connected user.
 
 ### Syntax
 
@@ -58,7 +70,7 @@ Discord_Users_GetCurrentUserPremiumType()
 
 ### Returns
 
-> [Discord_PremiumType](Constants#discord_premiumtype)
+> [Discord_PremiumType](#discord_premiumtype)
 
 ### Example
 
@@ -108,7 +120,7 @@ Discord_Users_GetUser(userId)
 
 ### Triggers
 
-> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_User_GetUser`](Async_Event_Types#discord_users_getuser)
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_User_GetUser`](#discord_users_getuser-1)
 
 ### Example
 
@@ -180,7 +192,7 @@ The code sample above will update the current user's username.
 This extension has functions that return a data structure containing information about a Discord user.
 
   * [`Discord_User_GetCurrentUser`](#discord_users_getcurrentuser)
-  * [`Discord_User_GetCurrentUser`](#discord_users_getuser)
+  * [`Discord_User_GetUser`](#discord_users_getuser)
   * [`Discord_Relationship_GetAt`](Relationships#discord_relationships_getat)
   * [`Discord_Relationship_Get`](Relationships#discord_relationships_get)
 
@@ -205,7 +217,28 @@ The Presence struct contains information about a user's current online status an
 <br />
 <br />
 
+# Async Event Types
+
+<!-- Page HTML do not touch -->
+<a /><p align="right">[Back To Top](#top)</p>
+
+## Discord_Users_GetUser
+
+|Key|Datatype|Description|
+|---|---|---|
+|result|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Result code of the async request|
+|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|"Discord_User_GetUser"|
+|user|[User](Structures#user)|The user data|
+
+<br />
+<br />
+
+---
+
 # Constants
+
+<!-- Page HTML do not touch -->
+<a /><p align="right">[Back To Top](#top)</p>
 
 ## Discord_PremiumType
 

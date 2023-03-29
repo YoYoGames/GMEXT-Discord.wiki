@@ -11,11 +11,11 @@
 
 ## Data Types
 
-
+* [`Relationship`](#relationship)
 
 ## Constants
 
-
+* [`Discord_RelationshipType`](#discord_relationshiptype)
 
 # Functions
 
@@ -34,7 +34,7 @@ Discord_Relationships_Filter(type)
 
 |Argument|Type|Description|
 |---|---|---|
-|type|[Discord_RelationshipType](Constants#discord_relationshiptype)|The type of relationship to filter when performing the query|
+|type|[`Discord_RelationshipType`](#discord_relationshiptype)|The type of relationship to filter when performing the query|
 
 ### Returns
 
@@ -121,7 +121,7 @@ Discord_Relationships_Get(userId)
 
 ### Returns
 
-> [Relationship](Structures#relationship) struct
+> [Relationship](#relationship) struct
 
 ### Example
 
@@ -160,7 +160,7 @@ Discord_Relationships_GetAt(index)
 
 ### Returns
 
-> [Relationship](#relationship) struct
+> [`Relationship`](#relationship) struct
 
 ### Example
 
@@ -202,8 +202,8 @@ The Relationship structure returned by the following functions:
 |Field|Type|Description|
 |---|---|---|
 |type|[Discord_RelationshipType](#discord_relationshiptype)|The username of the user, which is the name displayed on their profile and in chat messages.|
-|user|User|The user the relationship is for.|
-|presence||That user's current presence|
+|user|[`User`](Users#user|The user the relationship is for.|
+|presence|[`Presence`](Users#presence)|That user's current presence|
 
 <br />
 <br />

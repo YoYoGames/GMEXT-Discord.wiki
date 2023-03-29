@@ -39,7 +39,7 @@ Discord_Images_Fetch(userId, size)
 
 ### Triggers
 
-> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Images_Fetch`](#discord_images_fetch)
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Images_Fetch`](#discord_images_fetch-1)
 
 ### Example
 

@@ -4,4 +4,5 @@ This wiki is currently being worked on. Please check back here soon to find the 
 
 ## Modules
 
+* [Core](Core)
 * 

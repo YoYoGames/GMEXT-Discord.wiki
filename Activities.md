@@ -67,7 +67,7 @@ Discord_Activities_UpdateActivity(activityData)
 
 ### Triggers
 
-> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Activities_UpdateActivity`](#discord_activities_updateactivity)
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Activities_UpdateActivity`](#discord_activities_updateactivity-1)
 
 ### Example
 
@@ -130,15 +130,13 @@ Discord_Activities_AcceptInvite(userId)
 
 ### Triggers
 
-> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Activities_AcceptInvite`](#discord_activities_acceptinvite)
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Activities_AcceptInvite`](#discord_activities_acceptinvite-1)
 
 ### Example
 
 ```gml
 Discord_Activities_AcceptInvite(userId);
 ```
-
-The above code will show a code example.
 
 <br />
 <br />
@@ -165,7 +163,7 @@ Discord_Activities_ClearActivity()
 
 ### Triggers
 
-> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Activities_ClearActivity`](Async_Event_Types#discord_activities_clearactivity)
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Activities_ClearActivity`](#discord_activities_clearactivity-1)
 
 ### Example
 
@@ -193,7 +191,7 @@ Discord_Activities_SendInvite(userId, type, content)
 |Argument|Type|Description|
 |---|---|---|
 |userId|[int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the id of the user to invite|
-|type|[ActivityActionType](Constants#discord_activityactiontype)|marks the invite as an invitation to join or spectate|
+|type|[ActivityActionType](#discord_activityactiontype)|marks the invite as an invitation to join or spectate|
 |content|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|a message to send along with the invite|
 
 ### Returns
@@ -229,13 +227,18 @@ This is an asynchronous function that will trigger the [Async Social Event](http
 Discord_Activities_SendRequestReply(userId, requestReply)
 ```
 
+|Key|Datatype|Description|
+|---|---|---|
+|userId|[int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The user id of the person who asked to join|
+|reply|[`ActivityJoinRequestReply`](#discord_activityjoinrequestreply)|No, Yes or Ignore|
+
 ### Returns
 
 > N/A
 
 ### Triggers
 
-> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Activities_SendRequestReply`](#discord_activities_sendrequestreply)
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Activities_SendRequestReply`](#discord_activities_sendrequestreply-1)
 
 ### Example
 
@@ -328,7 +331,7 @@ Discord_Activities_SendRequestReply(otherUserId, Discord_ActivityJoinRequestRepl
 |Field|Type|Description|
 |---|---|---|
 |state|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The state of the user activity.|
-|type|[ActivityType](Constants#discord_activitytype)|The type of the user activity.|
+|type|[ActivityType](#discord_activitytype)|The type of the user activity.|
 |details|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The details of the user activity.|
 |smallImage|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's small image asset value (see [Activity Asset Image](https://discord.com/developers/docs/topics/gateway-events#activity-object-activity-asset-image)).|
 |smallText|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's small image tooltip.|
@@ -406,7 +409,7 @@ The `ActivitySecrets` struct contains secret passwords for joining and spectatin
 
 ## Discord_ActivityType
 
-This represents the type of a user activity and is to be used with [`Discord_Activities_UpdateActivity`](Functions#discord_activities_updateactivity).
+This represents the type of a user activity and is to be used with [`Discord_Activities_UpdateActivity`](#discord_activities_updateactivity).
 
 |Constant|Value|Description|
 |---|---|---|

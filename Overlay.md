@@ -4,11 +4,18 @@
 
 ## Functions
 
-
+* [`Discord_Overlay_OpenActivityInvite`](#discord_overlay_openactivityinvite)
+* [`Discord_Overlay_IsEnabled`](#discord_overlay_isenabled)
+* [`Discord_Overlay_IsLocked`](#discord_overlay_islocked)
+* [`Discord_Overlay_OpenGuildInvite`](#discord_overlay_openguildinvite)
+* [`Discord_Overlay_OpenVoiceSettings`](#discord_overlay_openvoicesettings)
+* [`Discord_Overlay_SetLocked`](#discord_overlay_setlocked)
 
 ## Async Event Types
 
-
+* [`Discord_Overlay_OpenGuildInvite`](#discord_overlay_openguildinvite-1)
+* [`Discord_Application_GetOAuth2Token`](#discord_application_getoauth2token)
+* [`Discord_Overlay_SetLocked`](#discord_overlay_setlocked-1)
 
 # Functions
 
@@ -190,18 +197,13 @@ Discord_Overlay_OpenVoiceSettings()
 
 > [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [Discord_Application_GetOAuth2Token](#discord_application_getoauth2token)
 
-|Key|Type|Description|
-|---|---|---|
-|result|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Result code of the async request|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|"Discord_Application_GetOAuth2Token"|
-
 ### Example
 
 ```gml
 identifier = Discord_Overlay_OpenVoiceSettings();
 ```
 
-The code sample above save the identifier that can be used inside an [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+The code sample above saves the identifier that can be used inside an [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
 if (async_load[? "type"] == "Discord_Overlay_OpenVoiceSettings")

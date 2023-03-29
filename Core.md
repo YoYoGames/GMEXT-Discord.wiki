@@ -12,7 +12,6 @@
 * [`Discord_OK`](#discord_ok)
 
 <br />
-<br />
 
 # Functions
 
