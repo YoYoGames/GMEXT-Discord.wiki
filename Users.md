@@ -212,7 +212,7 @@ The Presence struct contains information about a user's current online status an
 
 |Field|Type|Description|
 |---|---|---|
-|Status|[`UserStatus`](#discord_userstatus)|The user's current online status.|
+|Status|[UserStatus](#discord_userstatus)|The user's current online status.|
 |Activity|[Activity](Activities#activity)|The user's current activity, if any.|
 
 <br />

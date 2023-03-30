@@ -146,7 +146,7 @@ discriminator = struct.discriminator;
 
 Get the relationship at a given index when iterating over a list of relationships.
 
-> __:warning: REQUIRES__ This function requires a previous call the function [Discord_Relationships_Filter](#discord_relationships_filter).
+> __:warning: REQUIRES__ This function requires a previous call to the function [Discord_Relationships_Filter](#discord_relationships_filter).
 
 ### Syntax
 

@@ -15,6 +15,7 @@ On this wiki you can find the reference for the Discord extension for GameMaker 
   * [Extension Configuration](Quick_Start_Guide#extension-configuration)
   * [Running a Game with the Extension](Quick_Start_Guide#running-a-game-with-the-extension)
   * [Basic Project Code](Quick_Start_Guide#basic-project-code)
+  * [Changes to Current User](Quick_Start_Guide#changes-to-current-user)
 
 ## Modules
 
