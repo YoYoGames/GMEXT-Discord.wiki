@@ -17,6 +17,7 @@
 ## Async Event TYpes
 
 * [`Discord_Users_GetUser`](#discord_users_getuser-1)
+* [`Discord_Users_OnCurrentUserUpdate`](#discord_users_oncurrentuserupdate)
 
 ## Constants
 
@@ -211,7 +212,7 @@ The Presence struct contains information about a user's current online status an
 
 |Field|Type|Description|
 |---|---|---|
-|Status||The user's current online status.|
+|Status|[`UserStatus`](#discord_userstatus)|The user's current online status.|
 |Activity|[Activity](Activities#activity)|The user's current activity, if any.|
 
 <br />
@@ -235,7 +236,41 @@ The Presence struct contains information about a user's current online status an
 
 ---
 
+<!-- Page HTML do not touch -->
+<a /><p align="right">[Back To Top](#top)</p>
+
+## Discord_Users_OnCurrentUserUpdate
+
+This async event is triggered whenever the user struct of the currently connected user changes.
+
+They may have changed their avatar, username, or something else.
+
+|Key|Datatype|Description|
+|---|---|---|
+|result|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Result code of the async request|
+|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|"Discord_Users_OnCurrentUserUpdate"|
+
+<br />
+<br />
+
 # Constants
+
+<!-- Page HTML do not touch -->
+<a /><p align="right">[Back To Top](#top)</p>
+
+## Discord_UserStatus
+
+The Status enum represents the online status of a user on Discord, including *Online*, *Offline*, *Idle*, and *DoNotDisturb*.
+
+|Constant|Value|Description|
+|---|---|---|
+|Discord_UserStatus_Offline|0|The user is offline.|
+|Discord_UserStatus_Online|1|The user is online.|
+|Discord_UserStatus_Idle|2|The user is idle (i.e., away from keyboard or has been inactive for a certain amount of time).|
+|Discord_UserStatus_DoNotDisturb|3|The user is in "do not disturb" mode, indicating that they do not want to be disturbed or receive notifications.|
+
+<br />
+<br />
 
 <!-- Page HTML do not touch -->
 <a /><p align="right">[Back To Top](#top)</p>

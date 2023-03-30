@@ -38,7 +38,7 @@ Discord_Core_Create(appId)
 
 ### Returns
 
-> N/A
+> [bool](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 ### Example
 
