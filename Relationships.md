@@ -190,8 +190,8 @@ for(var a = 0 ; a < count ; a++)
 
 The Relationship structure returned by the following functions:
 
-  * [`Discord_Relationships_Get`](Functions#discord-relationships-get)
-  * [`Discord_Relationships_GetAt`](Functions#discord-relationships-get-at)
+  * [`Discord_Relationships_Get`](#discord_relationships_get)
+  * [`Discord_Relationships_GetAt`](#discord_relationships_getat)
 
   contains information about the user with whom the connected user has a relationship. The structure includes the user's username, avatar, user ID, whether they are a bot or not, and their discriminator.
 
@@ -202,7 +202,7 @@ The Relationship structure returned by the following functions:
 |Field|Type|Description|
 |---|---|---|
 |type|[Discord_RelationshipType](#discord_relationshiptype)|The username of the user, which is the name displayed on their profile and in chat messages.|
-|user|[`User`](Users#user|The user the relationship is for.|
+|user|[`User`](Users#user)|The user the relationship is for.|
 |presence|[`Presence`](Users#presence)|That user's current presence|
 
 <br />
