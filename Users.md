@@ -212,7 +212,7 @@ The Presence struct contains information about a user's current online status an
 |Field|Type|Description|
 |---|---|---|
 |Status||The user's current online status.|
-|Activity||The user's current activity, if any.|
+|Activity|[Activity](Activities#activity)|The user's current activity, if any.|
 
 <br />
 <br />

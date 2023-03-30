@@ -1,8 +1,21 @@
-Welcome to the GMEXT-Discord wiki!
+# Discord
 
-This wiki is currently being worked on. Please check back here soon to find the extension's wiki.
+Welcome to the Discord extension wiki!
+
+## Extension's Features
+
+* 
+
+## Guides
+
+* [Quick Start Guide](Quick_Start_Guide)
 
 ## Modules
 
 * [Core](Core)
-* 
+* [Overlay](Overlay)
+* [Users](Users)
+* [Activities](Activities)
+* [Relationships](Relationships)
+* [Images](Images)
+

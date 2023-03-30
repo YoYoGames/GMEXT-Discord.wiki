@@ -14,8 +14,8 @@
 ## Async Event Types
 
 * [`Discord_Overlay_OpenGuildInvite`](#discord_overlay_openguildinvite-1)
-* [`Discord_Application_GetOAuth2Token`](#discord_application_getoauth2token)
 * [`Discord_Overlay_SetLocked`](#discord_overlay_setlocked-1)
+* [`Discord_Overlay_OpenVoiceSettings`](#discord_overlay_openvoicesettings-1)
 
 # Functions
 
@@ -195,7 +195,7 @@ Discord_Overlay_OpenVoiceSettings()
 
 ### Triggers
 
-> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [Discord_Application_GetOAuth2Token](#discord_application_getoauth2token)
+> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_Overlay_OpenVoiceSettings`](#discord_overlay_openvoicesettings-1)
 
 ### Example
 
@@ -298,12 +298,12 @@ The code above matches the response against the correct event **type** and log
 <!-- Page HTML do not touch -->
 <a /><p align="right">[Back To Top](#top)</p>
 
-## Discord_Application_GetOAuth2Token
+## Discord_Overlay_SetLocked
 
 |Key|Type|Description|
 |---|---|---|
-|result|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Result code of the async request|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|"Discord_Application_GetOAuth2Token"|
+|id|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|"Discord_Overlay_SetLocked"|
 
 <br />
 
@@ -312,11 +312,12 @@ The code above matches the response against the correct event **type** and log
 <!-- Page HTML do not touch -->
 <a /><p align="right">[Back To Top](#top)</p>
 
-## Discord_Overlay_SetLocked
+## Discord_Overlay_OpenVoiceSettings
 
 |Key|Type|Description|
 |---|---|---|
-|id|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|"Discord_Overlay_SetLocked"|
+|result|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Result code of the async request|
+|success|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the request was successful|
+|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|"Discord_Overlay_OpenVoiceSettings"|
 
 <br />
