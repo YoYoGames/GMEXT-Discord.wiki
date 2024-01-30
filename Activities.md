@@ -4,34 +4,34 @@
 
 ## Functions
 
-* [`Discord_Activities_UpdateActivity`](#discord_activities_updateactivity)
-* [`Discord_Activities_AcceptInvite`](#discord_activities_acceptinvite)
-* [`Discord_Activities_ClearActivity`](#discord_activities_clearactivity)
-* [`Discord_Activities_SendInvite`](#discord_activities_sendinvite)
-* [`Discord_Activities_SendRequestReply`](#discord_activities_sendrequestreply)
+* [Discord_Activities_UpdateActivity](#discord_activities_updateactivity)
+* [Discord_Activities_AcceptInvite](#discord_activities_acceptinvite)
+* [Discord_Activities_ClearActivity](#discord_activities_clearactivity)
+* [Discord_Activities_SendInvite](#discord_activities_sendinvite)
+* [Discord_Activities_SendRequestReply](#discord_activities_sendrequestreply)
 
 ## Async Event Types
 
-* [`Discord_Activities_UpdateActivity`](#discord_activities_updateactivity-1)
-* [`Discord_Activities_AcceptInvite`](#discord_activities_acceptinvite-1)
-* [`Discord_Activities_ClearActivity`](#discord_activities_clearactivity-1)
-* [`Discord_Activities_SendInvite`](#discord_activities_sendinvite-1)
-* [`Discord_Activities_SendRequestReply`](#discord_activities_sendrequestreply-1)
+* [Discord_Activities_UpdateActivity](#discord_activities_updateactivity-1)
+* [Discord_Activities_AcceptInvite](#discord_activities_acceptinvite-1)
+* [Discord_Activities_ClearActivity](#discord_activities_clearactivity-1)
+* [Discord_Activities_SendInvite](#discord_activities_sendinvite-1)
+* [Discord_Activities_SendRequestReply](#discord_activities_sendrequestreply-1)
 
 ## Data Types
 
-* [`Activity`](#activity)
-* [`ActivityData`](#activitydata)
-* [`ActivityTimestamps`](#activitytimestamps)
-* [`ActivityAssets`](#activityassets)
-* [`ActivityParty`](#activityparty)
-* [`ActivitySecrets`](#activitysecrets)
+* [Activity](#activity)
+* [ActivityData](#activitydata)
+* [ActivityTimestamps](#activitytimestamps)
+* [ActivityAssets](#activityassets)
+* [ActivityParty](#activityparty)
+* [ActivitySecrets](#activitysecrets)
 
 ## Constants
 
-* [`Discord_ActivityType`](#discord_activitytype)
-* [`Discord_ActivityActionType`](#discord_activityactiontype)
-* [`Discord_ActivityJoinRequestReply`](#discord_activityjoinrequestreply)
+* [Discord_ActivityType](#discord_activitytype)
+* [Discord_ActivityActionType](#discord_activityactiontype)
+* [Discord_ActivityJoinRequestReply](#discord_activityjoinrequestreply)
 
 <br />
 <br />
