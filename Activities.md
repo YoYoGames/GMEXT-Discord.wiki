@@ -59,7 +59,7 @@ Discord_Activities_UpdateActivity(activityData)
 
 |Argument|Type|Description|
 |---|---|---|
-|activityData|[ActivityData](#activitydata) [struct](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm)|The data to be applied to the user's activity|
+|activityData|[Activity](#activity) [struct](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm)|The data to be applied to the user's activity|
 
 ### Returns
 
@@ -325,18 +325,6 @@ Discord_Activities_SendRequestReply(otherUserId, Discord_ActivityJoinRequestRepl
 |success|[bool](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the current request was successful or not.|
 
 # Data Types
-
-## ActivityData
-
-|Field|Type|Description|
-|---|---|---|
-|state|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The state of the user activity.|
-|type|[ActivityType](#discord_activitytype)|The type of the user activity.|
-|details|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The details of the user activity.|
-|smallImage|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's small image asset value (see [Activity Asset Image](https://discord.com/developers/docs/topics/gateway-events#activity-object-activity-asset-image)).|
-|smallText|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's small image tooltip.|
-|largeImage|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's larger image asset value (see [Activity Asset Image](https://discord.com/developers/docs/topics/gateway-events#activity-object-activity-asset-image)).|
-|largeText|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's larger image tooltip.|
 
 ## Activity
 
