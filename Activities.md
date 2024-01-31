@@ -344,7 +344,7 @@ The `Activity` struct contains information about a user's current activity, incl
 
 ## ActivityTimestamps
 
-The `ActivityTimestamps` struct is used to create elapsed/remaining timestamps on a player's profile. It contains two fields: `Start` and `End`, both of which are Unix timestamps.
+The `ActivityTimestamps` struct is used to create elapsed/remaining timestamps on a player's profile. It contains two fields: `startTimestamp` and `endTimestamp`, both of which are Unix timestamps.
 
 |Key|Datatype|Description|
 |---|---|---|
