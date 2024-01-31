@@ -368,7 +368,7 @@ The `ActivityParty` struct contains information about the player's party, includ
 
 |Key|Datatype|Description|
 |---|---|---|
-|partyId|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A unique identifier for this party|
+|id|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A unique identifier for this party|
 |size|[Struct](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm).[PartySize](#partysize)|Info about the size of the party|
 
 ## PartySize
