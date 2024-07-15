@@ -22,7 +22,7 @@
 
 This function initialises the Discord extension and returns whether this was successful.
 
-The `creationFlag` parameter determines if the Discord extension requires or doesn't require Discord to be running. If `creationFlag` is set to `Discord_CreateFlags_Default` and Discord is not running, it will:
+The `creationFlag` parameter determines if the Discord extension requires or doesn't require Discord to be running. If the optional `creationFlag` is set to `Discord_CreateFlags_Default` (the default value) and Discord is not running, it will:
 
   1. Close your game
   2. Open Discord
@@ -37,7 +37,7 @@ Discord_Core_Create(appId, creationFlag)
 |Argument|Type|Description|
 |---|---|---|
 |appId|[int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Application identifier|
-|creationFlag|Discord_CreateFlags|`Discord_CreateFlags_Default` or `Discord_CreateFlags_NoRequireDiscord`|
+|creationFlag|Discord_CreateFlags|**OPTIONAL** `Discord_CreateFlags_Default` or `Discord_CreateFlags_NoRequireDiscord`|
 
 ### Returns
 
