@@ -20,11 +20,9 @@
 
 ## Discord_Core_Create
 
-This function initializes the Discord extension.
+This function initialises the Discord extension and returns whether this was successful.
 
-Depending on the create flags
-
-If Discord is not running, it will:
+The `creationFlag` parameter determines if the Discord extension requires or doesn't require Discord to be running. If `creationFlag` is set to `Discord_CreateFlags_Default` and Discord is not running, it will:
 
   1. Close your game
   2. Open Discord
