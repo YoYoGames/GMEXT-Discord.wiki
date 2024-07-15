@@ -21,7 +21,7 @@ You can create a Discord application and retrieve its ID on the [Applications pa
 
 ## Running a Game with the Extension
 
-In order to run a game with the Discord extension, Discord must already be running. If Discord isn't running yet, the current run of your game will fail and will attempt to start Discord. The following error message is shown in [The Output Window](https://manual.yoyogames.com/Introduction/The_Output_Window.htm) in that case: 
+By default, in order to run a game with the Discord extension, Discord must already be running. If Discord isn't running yet, the current run of your game will fail and will attempt to start Discord. The following error message is shown in [The Output Window](https://manual.yoyogames.com/Introduction/The_Output_Window.htm) in that case: 
 
 ```
 FAILED: Run Program Complete
