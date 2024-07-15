@@ -20,7 +20,11 @@
 
 ## Discord_Core_Create
 
-Initializes the Discord extension. If Discord is not running, it will:
+This function initializes the Discord extension.
+
+Depending on the create flags
+
+If Discord is not running, it will:
 
   1. Close your game
   2. Open Discord
@@ -29,12 +33,13 @@ Initializes the Discord extension. If Discord is not running, it will:
 ### Syntax
 
 ```gml
-Discord_Core_Create(appId)
+Discord_Core_Create(appId, creationFlag)
 ```
 
 |Argument|Type|Description|
 |---|---|---|
 |appId|[int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Application identifier|
+|creationFlag|Discord_CreateFlags|`Discord_CreateFlags_Default` or `Discord_CreateFlags_NoRequireDiscord`|
 
 ### Returns
 
@@ -43,7 +48,11 @@ Discord_Core_Create(appId)
 ### Example
 
 ```gml
-Discord_Core_Create(appId);
+if(!Discord_Core_Create(_applicationId, Discord_CreateFlags_Default))
+{
+    show_message_async("Discord Initialization Error");
+    exit;
+}
 ```
 
 <br />
@@ -89,6 +98,15 @@ Discord_Core_RunCallbacks();
 |Constant|Value|Description|
 |---|---|---|
 |Discord_OK|0|A constant that indicates that the result is OK.|
+
+## Discord_CreateFlags
+
+**Discord Enum:** [CreateFlags Enum](https://discord.com/developers/docs/game-sdk/discord#data-models-createflags-enum)
+
+|Constant|Value|Description|
+|---|---|---|
+|Discord_CreateFlags_Default|0|Requires Discord to be running to play the game|
+|Discord_CreateFlags_NoRequireDiscord|1|Does not require Discord to be running, use this on other platforms|
 
 <br />
 <br />
