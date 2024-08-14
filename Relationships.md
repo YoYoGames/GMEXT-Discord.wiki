@@ -1,228 +1,302 @@
 <a id="top"></a>
 
-# Relationships
+# **Relationships**
 
 ## Functions
 
-* [`Discord_Relationships_Filter`](#discord_relationships_filter)
-* [`Discord_Relationships_Count`](#discord_relationships_count)
-* [`Discord_Relationships_Get`](#discord_relationships_get)
-* [`Discord_Relationships_GetAt`](#discord_relationships_getat)
+This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
-## Data Types
+* [Discord_Relationships_Filter](relationships#discord_relationships_filter)
+* [Discord_Relationships_Count](relationships#discord_relationships_count)
+* [Discord_Relationships_Get](relationships#discord_relationships_get)
+* [Discord_Relationships_GetAt](relationships#discord_relationships_getat)
 
-* [`Relationship`](#relationship)
+## Structs
+
+This module offers a collection of structs, which serve as custom data models for organizing and structuring data. Explore the provided structs to better understand the relationships between data elements and simplify your data manipulation tasks.
+
+* [Relationship](relationships#relationship)
 
 ## Constants
 
-* [`Discord_RelationshipType`](#discord_relationshiptype)
+This module includes a set of predefined constants that can be utilized for various purposes. Browse through the available constants to find values relevant to your needs and enhance the efficiency of your code.
 
-# Functions
+* [Discord_RelationshipType](relationships#discord_relationshiptype)
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<br>
 
-## Discord_Relationships_Filter
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# Discord_Relationships_Filter
+
+**Discord Function:** [Filter](https://discord.com/developers/docs/game-sdk/relationships#filter)
 
 This function performs a query over the relationships of the current user selection only the ones that match the given type.
 
-### Syntax
+<br>
 
-```gml
-Discord_Relationships_Filter(type)
-```
+**Syntax:**
+
+> ```gml
+> Discord_Relationships_Filter(type)
+> ```
 
 |Argument|Type|Description|
-|---|---|---|
-|type|[`Discord_RelationshipType`](#discord_relationshiptype)|The type of relationship to filter when performing the query|
+|----|----|----|
+|type|[Discord_RelationshipType](relationships#discord_relationshiptype)|The type of relationship to filter when performing the query|
 
-### Returns
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
 
 > N/A
 
-### Example
+<br>
+
+**Example:**
 
 ```gml
 Discord_Relationship_Filter(Discord_RelationshipType_Friend);
 count = Discord_Relationships_Count();
 for(var a = 0 ; a < count ; a++)
 {
-    var struct = Discord_Relationships_GetAt(a);
-    type = struct.type;
-    username = struct.username;
-    avatar = struct.avatar;
-    id = struct.id;
-    bot = struct.bot;
-    discriminator = struct.discriminator;
+    var _struct = Discord_Relationships_GetAt(a);
+    type = _struct.type;
+    username = _struct.username;
+    avatar = _struct.avatar;
+    id = _struct.id;
+    bot = _struct.bot;
+    discriminator = _struct.discriminator;
     //Do something each loop with this information..
 }
 ```
 
-<br />
-<br />
+<br>
+
+<br>
 
 ---
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
 
-## Discord_Relationships_Count
+<p align="right"><a href="#top">Back To Top</a></p>
 
-Get the number of relationships that match your previous query.
+# Discord_Relationships_Count
 
-### Syntax
+**Discord Function:** [Count](https://discord.com/developers/docs/game-sdk/relationships#count)
 
-```gml
-Discord_Relationships_Count()
-```
+This function gets the number of relationships that match your previous query.
 
-### Returns
+<br>
 
-> [real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+**Syntax:**
 
+> ```gml
+> Discord_Relationships_Count()
+> ```
 
-### Example
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Any](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
 
 ```gml
 Discord_Relationships_Filter(Discord_Relationship_Filter_Friend);
 count = Discord_Relationships_Count();
 for(var a = 0 ; a < count ; a++)
 {
-    var struct = Discord_Relationships_GetAt(a);
-    type = struct.type;
-    username = struct.username;
-    avatar = struct.avatar;
-    id = struct.id;
-    bot = struct.bot;
-    discriminator = struct.discriminator;
+    var _struct = Discord_Relationships_GetAt(a);
+    type = _struct.type;
+    username = _struct.username;
+    avatar = _struct.avatar;
+    id = _struct.id;
+    bot = _struct.bot;
+    discriminator = _struct.discriminator;
     //Do something each loop with this information..
 }
 ```
 
-<br />
-<br />
+<br>
+
+<br>
 
 ---
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
 
-## Discord_Relationships_Get
+<p align="right"><a href="#top">Back To Top</a></p>
 
-Get the relationship between the current user and a given user by id.
+# Discord_Relationships_Get
 
-### Syntax
+**Discord Function:** [Get](https://discord.com/developers/docs/game-sdk/relationships#get)
 
-```gml
-Discord_Relationships_Get(userId)
-```
+This function gets the relationship between the current user and a given user by ID.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> Discord_Relationships_Get(userId)
+> ```
 
 |Argument|Type|Description|
-|---|---|---|
-|userId|[int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|User identifier|
+|----|----|----|
+|userId|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|User identifier|
 
-### Returns
+<br>
 
-> [Relationship](#relationship) struct
+ <br>
 
-### Example
+<br>
+
+**Returns:**
+
+> [Relationship](relationships#relationship)
+
+<br>
+
+**Example:**
 
 ```gml
-var struct = Discord_Relationships_getAt(userId);
-type = struct.type;
-username = struct.username;
-avatar = struct.avatar;
-userId = struct.userId;
-bot = struct.bot;
-discriminator = struct.discriminator;
+var _struct = Discord_Relationships_Get(userId);
+type = _struct.type;
+username = _struct.username;
+avatar = _struct.avatar;
+userId = _struct.userId;
+bot = _struct.bot;
+discriminator = _struct.discriminator;
 ```
 
-<br />
-<br />
+<br>
+
+<br>
 
 ---
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
 
-## Discord_Relationships_GetAt
+<p align="right"><a href="#top">Back To Top</a></p>
 
-Get the relationship at a given index when iterating over a list of relationships.
+# Discord_Relationships_GetAt
 
-> __:warning: REQUIRES__ This function requires a previous call to the function [Discord_Relationships_Filter](#discord_relationships_filter).
+**Discord Function:** [GetAt](https://discord.com/developers/docs/game-sdk/relationships#getat)
 
-### Syntax
+This function gets the relationship at a given index when iterating over a list of relationships.
 
-```gml
-Discord_Relationships_GetAt(index)
-```
+> [!WARNING]
+>
+>  This function requires a previous call to the function [Discord_Relationships_Filter](relationships#discord_relationships_filter).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> Discord_Relationships_GetAt(index)
+> ```
 
 |Argument|Type|Description|
-|---|---|---|
-|indx|[int](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Index of the relationship|
+|----|----|----|
+|index|[Any](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index of the relationship|
 
-### Returns
+<br>
 
-> [`Relationship`](#relationship) struct
+ <br>
 
-### Example
+<br>
+
+**Returns:**
+
+> [Relationship](relationships#relationship)
+
+<br>
+
+**Example:**
 
 ```gml
 Discord_Relationships_Filter(Discord_RelationshipType_Friend);
-count = Discord_Relationship_Count()
+count = Discord_Relationships_Count();
 for(var a = 0 ; a < count ; a++)
 {
-    var struct = Discord_Relationship_GetAt(a)
-    type = struct.type
-    username = struct.username
-    avatar = struct.avatar
-    userId = struct.id
-    bot = struct.bot
-    discriminator = struct.discriminator
-   
+    var _struct = Discord_Relationships_GetAt(a);
+    type = _struct.type;
+    username = _struct.username;
+    avatar = _struct.avatar;
+    userId = _struct.id;
+    bot = _struct.bot;
+    discriminator = _struct.discriminator;
+
     //Do something each loop with this information..
 }
 ```
 
-<br />
-<br />
+<br>
 
-# Data Types
+<br>
 
-## Relationship
+---
 
-The Relationship structure returned by the following functions:
+<p align="right"><a href="#top">Back To Top</a></p>
 
-  * [`Discord_Relationships_Get`](#discord_relationships_get)
-  * [`Discord_Relationships_GetAt`](#discord_relationships_getat)
+# Discord_RelationshipType
 
-  contains information about the user with whom the connected user has a relationship. The structure includes the user's username, avatar, user ID, whether they are a bot or not, and their discriminator.
+**Discord Function:** [RelationshipType Enum](https://discord.com/developers/docs/game-sdk/relationships#data-models-relationshiptype-enum)
 
-  The "username" field contains the username of the user, which is the name displayed on their profile and in chat messages. The "avatar" field contains the URL of the user's avatar image. The "userId" field contains the unique user ID assigned by Discord. The "bot" field is a boolean value indicating whether the user is a bot account or a human user. The "discriminator" field contains the four-digit number that appears after the username, used to distinguish between users with the same username.
+These constants are referenced by the following functions:
 
-  Here is a table summarizing the fields in the "relationship" structure and their meanings:
+* [Discord_Relationships_Filter](relationships#discord_relationships_filter)
 
-|Field|Type|Description|
-|---|---|---|
-|type|[Discord_RelationshipType](#discord_relationshiptype)|The username of the user, which is the name displayed on their profile and in chat messages.|
-|user|[`User`](Users#user)|The user the relationship is for.|
-|presence|[`Presence`](Users#presence)|That user's current presence|
+These constants are referenced by the following structs:
 
-<br />
-<br />
+* [Relationship](relationships#relationship)
 
-# Constants
+<br>
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+|Member|Description|
+|----|----|
+|`Discord_RelationshipType_None`|0 User has no intrinsic relationship on Discord.|
+|`Discord_RelationshipType_Friend`|1 User is a friend of the connected user, and they can see each other's online status, send direct messages, etc.|
+|`Discord_RelationshipType_Blocked`|2 User is blocked by the connected user and cannot interact with them on Discord.|
+|`Discord_RelationshipType_PendingIncoming`|3 User has sent a friend request to the connected user, but it has not yet been accepted.|
+|`Discord_RelationshipType_PendingOutgoing`|4 Connected user has sent a friend request to the other user, but it has not yet been accepted.|
+|`Discord_RelationshipType_Implicit`|5 Users are not friends but interact with each other often, based on frequency and recency of interactions.|
 
-## Discord_RelationshipType
+<br>
 
-|Constant|Value|Description|
-|---|---|---|
-|Discord_RelationshipType_None|0|User has no intrinsic relationship on Discord.|
-|Discord_RelationshipType_Friend|1|User is a friend of the connected user, and they can see each other's online status, send direct messages, etc.|
-|Discord_RelationshipType_Blocked|2|User is blocked by the connected user and cannot interact with them on Discord.|
-|Discord_RelationshipType_PendingIncoming|3|User has sent a friend request to the connected user, but it has not yet been accepted.|
-|Discord_RelationshipType_PendingOutgoing|4|Connected user has sent a friend request to the other user, but it has not yet been accepted.|
-|Discord_RelationshipType_Implicit|5|Users are not friends but interact with each other often, based on frequency and recency of interactions.|
+---
 
-<br />
-<br />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# Relationship
+
+**Discord Struct:** [Relationship Struct](https://discord.com/developers/docs/game-sdk/relationships#data-models-relationship-struct)
+
+This struct contains information about the user with whom the connected user has a relationship. It includes the type of relationship with the user, the other user's presence and details on the other user.
+The details on the other user are stored in the `user` field, which holds a struct with: the username of the user (the name displayed on their profile and in chat messages), the `avatar` field (the URL of the user's avatar image), the `userId` field (the unique user ID assigned by Discord), the `bot` field (a boolean value indicating whether the user is a bot account or a human user) and the `discriminator` field (contains the four-digit number that appears after the username, used to distinguish between users with the same username).
+
+Here is a table summarizing the fields in the "relationship" structure and their meanings:
+
+This struct is referenced by the following functions:
+
+* [Discord_Relationships_Get](relationships#discord_relationships_get)
+* [Discord_Relationships_GetAt](relationships#discord_relationships_getat)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|type|[Discord_RelationshipType](relationships#discord_relationshiptype)|The username of the user, which is the name displayed on their profile and in chat messages.|
+|user|[User](users#user)|The user the relationship is for.|
+|presence|[Presence](users#presence)|That user's current presence|
+
+<br>

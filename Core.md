@@ -1,110 +1,172 @@
 <a id="top"></a>
 
-# Core
+# **Core**
+
+**Discord SDK:** [Discord](https://discord.com/developers/docs/game-sdk/discord)
 
 ## Functions
 
-* [`Discord_Core_Create`](#discord_core_create)
-* [`Discord_Core_RunCallbacks`](#discord_core_runcallbacks)
+This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
+
+* [Discord_Core_Create](core#discord_core_create)
+* [Discord_Core_RunCallbacks](core#discord_core_runcallbacks)
 
 ## Constants
 
-* [`Discord_OK`](#discord_ok)
+This module includes a set of predefined constants that can be utilized for various purposes. Browse through the available constants to find values relevant to your needs and enhance the efficiency of your code.
 
-<br />
+* [Discord_Result](core#discord_result)
+* [Discord_CreateFlags](core#discord_createflags)
 
-# Functions
+<br>
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+---
 
-## Discord_Core_Create
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# Discord_Core_Create
+
+**Discord Function:** [Core::Create](https://discord.com/developers/docs/game-sdk/discord#create)
 
 This function initialises the Discord extension and returns whether this was successful.
-
 The `creationFlag` parameter determines if the Discord extension requires or doesn't require Discord to be running. If the optional `creationFlag` is set to `Discord_CreateFlags_Default` (the default value) and Discord is not running, it will:
 
   1. Close your game
   2. Open Discord
   3. Attempt to re-open your game
 
-### Syntax
+<br>
 
-```gml
-Discord_Core_Create(appId, creationFlag)
-```
+**Syntax:**
+
+> ```gml
+> Discord_Core_Create(appId, creationFlag=Discord_CreateFlags_Default)
+> ```
 
 |Argument|Type|Description|
-|---|---|---|
-|appId|[int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Application identifier|
-|creationFlag|Discord_CreateFlags|**OPTIONAL** `Discord_CreateFlags_Default` or `Discord_CreateFlags_NoRequireDiscord`|
+|----|----|----|
+|appId|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Application identifier|
+|creationFlag|[Discord_CreateFlags](core#discord_createflags)|`Discord_CreateFlags_Default` or `Discord_CreateFlags_NoRequireDiscord`|
 
-### Returns
+<br>
 
-> [bool](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+ <br>
 
-### Example
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
 
 ```gml
 if(!Discord_Core_Create(_applicationId, Discord_CreateFlags_Default))
 {
-    show_message_async("Discord Initialization Error");
+    show_message_async("Discord Initialisation Error");
     exit;
 }
 ```
 
-<br />
-<br />
+<br>
+
+<br>
 
 ---
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
 
-## Discord_Core_RunCallbacks
+<p align="right"><a href="#top">Back To Top</a></p>
 
-Requests the extension instances to do work.
+# Discord_Core_RunCallbacks
 
-> __:warning: IMPORTANT__ It is imperative that this function is called at regular intervals to ensure that all the services offered by the SDK function optimally.
+**Discord Function:** [RunCallbacks](https://discord.com/developers/docs/game-sdk/discord#runcallbacks)
 
-### Syntax
+This function requests the extension instances to do work.
 
-```gml
-Discord_Core_RunCallbacks()
-```
+> [!WARNING]
+>
+>  It is imperative that this function is called at regular intervals to ensure that all the services offered by the SDK function optimally.
 
-### Returns
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> Discord_Core_RunCallbacks()
+> ```
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
 
 > N/A
 
-### Example
+<br>
+
+**Triggers:**
+
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+
+This async event is triggered whenever the user struct of the currently connected user changes. They may have changed their avatar, username, or something else.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Result code of the async request|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"Discord_Users_OnCurrentUserUpdate"`|
+
+<br>
+
+**Example:**
 
 ```gml
 /// Step Event
 Discord_Core_RunCallbacks();
 ```
 
-<br />
-<br />
+<br>
 
-# Constants
+<br>
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+---
 
-## Discord_OK
+<p align="right"><a href="#top">Back To Top</a></p>
 
-|Constant|Value|Description|
-|---|---|---|
-|Discord_OK|0|A constant that indicates that the result is OK.|
+# Discord_Result
 
-## Discord_CreateFlags
+**Discord Enum:** [Result Enum](https://discord.com/developers/docs/game-sdk/discord#data-models-result-enum)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Discord_OK`|0 A constant that indicates that the result is OK|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# Discord_CreateFlags
 
 **Discord Enum:** [CreateFlags Enum](https://discord.com/developers/docs/game-sdk/discord#data-models-createflags-enum)
 
-|Constant|Value|Description|
-|---|---|---|
-|Discord_CreateFlags_Default|0|Requires Discord to be running to play the game|
-|Discord_CreateFlags_NoRequireDiscord|1|Does not require Discord to be running, use this on other platforms|
+These constants are referenced by the following functions:
 
-<br />
-<br />
+* [Discord_Core_Create](core#discord_core_create)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Discord_CreateFlags_Default`|0 Requires Discord to be running to play the game|
+|`Discord_CreateFlags_NoRequireDiscord`|1 Does not require Discord to be running, use this on other platforms|
+
+<br>

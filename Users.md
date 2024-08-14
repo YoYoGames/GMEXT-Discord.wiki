@@ -1,79 +1,109 @@
 <a id="top"></a>
 
-# Users
+# **Users**
+
+**Discord SDK:** [Users](https://discord.com/developers/docs/game-sdk/users)
 
 ## Functions
 
-* [`Discord_Users_GetCurrentUser`](#discord_users_getcurrentuser)
-* [`Discord_Users_GetCurrentUserPremiumType`](#discord_users_getcurrentuserpremiumtype)
-* [`Discord_Users_GetUser`](#discord_users_getuser)
-* [`Discord_Users_SetCurrentUsername`](#discord_users_setcurrentusername)
+This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
-## Data Types
+* [Discord_Users_GetCurrentUser](users#discord_users_getcurrentuser)
+* [Discord_Users_GetCurrentUserPremiumType](users#discord_users_getcurrentuserpremiumtype)
+* [Discord_Users_GetUser](users#discord_users_getuser)
+* [Discord_Users_SetCurrentUsername](users#discord_users_setcurrentusername)
 
-* [`User`](#user)
-* [`Presence`](#presence)
+## Structs
 
-## Async Event TYpes
+This module offers a collection of structs, which serve as custom data models for organizing and structuring data. Explore the provided structs to better understand the relationships between data elements and simplify your data manipulation tasks.
 
-* [`Discord_Users_GetUser`](#discord_users_getuser-1)
-* [`Discord_Users_OnCurrentUserUpdate`](#discord_users_oncurrentuserupdate)
+* [User](users#user)
+* [Presence](users#presence)
 
 ## Constants
 
-* [`Discord_PremiumType`](#discord_premiumtype)
+This module includes a set of predefined constants that can be utilized for various purposes. Browse through the available constants to find values relevant to your needs and enhance the efficiency of your code.
 
-# Functions
+* [Discord_PremiumType](users#discord_premiumtype)
+* [Discord_UserStatus](users#discord_userstatus)
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
-
-## Discord_Users_GetCurrentUser
-
-Fetch information about the currently connected user account.
-
-### Syntax
-
-```gml
-Discord_Users_GetCurrentUser()
-```
-
-### Returns
-
-> [User](#user)
-
-### Example
-
-```gml
-struct = Discord_User_GetCurrentUser();
-username = struct.username;
-bot = struct.bot;
-userId = struct.userId;
-discriminator = struct.discriminator;
-```
-
-<br />
-<br />
+<br>
 
 ---
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
 
-## Discord_Users_GetCurrentUserPremiumType
+<p align="right"><a href="#top">Back To Top</a></p>
 
-Get the [PremiumType](#discord_premiumtype) for the currently connected user.
+# Discord_Users_GetCurrentUser
 
-### Syntax
+**Discord Function:** [GetCurrentUser](https://discord.com/developers/docs/game-sdk/users#getcurrentuser)
+
+This function fetches information about the currently connected user account.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> Discord_Users_GetCurrentUser()
+> ```
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [User](users#user)
+
+<br>
+
+**Example:**
 
 ```gml
-Discord_Users_GetCurrentUserPremiumType()
+var _struct = Discord_User_GetCurrentUser();
+username = _struct.username;
+bot = _struct.bot;
+userId = _struct.userId;
+discriminator = _struct.discriminator;
 ```
 
-### Returns
+<br>
 
-> [Discord_PremiumType](#discord_premiumtype)
+<br>
 
-### Example
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# Discord_Users_GetCurrentUserPremiumType
+
+**Discord Function:** [GetCurrentUserPremiumType](https://discord.com/developers/docs/game-sdk/users#getcurrentuserpremiumtype)
+
+This function gets the [Discord_PremiumType](users#discord_premiumtype) for the currently connected user.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> Discord_Users_GetCurrentUserPremiumType()
+> ```
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Discord_PremiumType](users#discord_premiumtype)
+
+<br>
+
+**Example:**
 
 ```gml
 switch(Discord_User_GetCurrentUserPremiumType())
@@ -92,44 +122,65 @@ switch(Discord_User_GetCurrentUserPremiumType())
 }
 ```
 
-<br />
-<br />
+<br>
+
+<br>
 
 ---
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
 
-## Discord_Users_GetUser
+<p align="right"><a href="#top">Back To Top</a></p>
 
-Get user information for a given id.
+# Discord_Users_GetUser
 
-This is an asynchronous function that will trigger the [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished, after which you can use the following functions.
+**Discord Function:** [GetUser](https://discord.com/developers/docs/game-sdk/users#getuser)
 
-### Syntax
+This function gets user information for a given ID.
 
-```gml
-Discord_Users_GetUser(userId)
-```
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> Discord_Users_GetUser(userId)
+> ```
 
 |Argument|Type|Description|
-|---|---|---|
-|userId|[int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Identifier of the user|
+|----|----|----|
+|userId|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Identifier of the user|
 
-### Returns
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
 
 > N/A
 
-### Triggers
+<br>
 
-> [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) of type [`Discord_User_GetUser`](#discord_users_getuser-1)
+**Triggers:**
 
-### Example
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+
+|Key|Type|Description|
+|----|----|----|
+|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The result code of the async request|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"Discord_User_GetUser"`|
+|user|[User](users#user)|The user data|
+
+<br>
+
+**Example:**
 
 ```gml
 Discord_Users_GetUser(userId);
 ```
 
-The code sample above save the identifier that can be used inside an [Async Social Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+The code sample above saves the identifier that can be used inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
 if (async_load[? "type"] == "Discord_User_GetUser")
@@ -148,143 +199,155 @@ if (async_load[? "type"] == "Discord_User_GetUser")
 
 The code above matches the response against the correct event **type** and logs the success of the task.
 
-<br />
-<br />
+<br>
+
+<br>
 
 ---
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
 
-## Discord_Users_SetCurrentUsername
+<p align="right"><a href="#top">Back To Top</a></p>
 
-Set the current user's username information.
+# Discord_Users_SetCurrentUsername
 
-### Syntax
+**Discord Function:** N/A
 
-```gml
-Discord_Users_SetCurrentUsername(name)
-```
+This function sets the current user's username information.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> Discord_Users_SetCurrentUsername(username)
+> ```
 
 |Argument|Type|Description|
-|---|---|---|
-|username|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The new username to be applied to the current user.|
+|----|----|----|
+|username|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The new username to be applied to the current user.|
 
-### Returns
+<br>
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+ <br>
 
-### Example
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Example:**
 
 ```gml
 Discord_User_SetCurrentUsername("SuperUser");
 ```
-
 The code sample above will update the current user's username.
 
-<br />
-<br />
+<br>
+
+<br>
 
 ---
 
-# Data Types
+<p align="right"><a href="#top">Back To Top</a></p>
 
-## User
+# Discord_UserStatus
 
-This extension has functions that return a data structure containing information about a Discord user.
+**Discord Enum:** [Status Enum](https://discord.com/developers/docs/game-sdk/relationships#data-models-status-enum)
 
-  * [`Discord_User_GetCurrentUser`](#discord_users_getcurrentuser)
-  * [`Discord_User_GetUser`](#discord_users_getuser)
-  * [`Discord_Relationship_GetAt`](Relationships#discord_relationships_getat)
-  * [`Discord_Relationship_Get`](Relationships#discord_relationships_get)
+The Status enum represents the online status of a user on Discord.
 
-|Field|Type|Description|
-|---|---|---|
-|userId|[int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique ID assigned to the user by Discord.|
-|username|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The username of the user, which is the name displayed on their profile and in chat messages.|
-|discriminator|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The four-digit number that appears after the username, used to distinguish between users with the same username.|
-|avatar|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The hash of the user's avatar image.|
-|bot|[bool](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|A boolean value indicating whether the user is a bot account or a human user.|
+These constants are referenced by the following structs:
 
+* [Presence](users#presence)
 
-## Presence
+<br>
+
+|Member|Description|
+|----|----|
+|`Discord_UserStatus_Offline`|0 The user is offline.|
+|`Discord_UserStatus_Online`|1 The user is online.|
+|`Discord_UserStatus_Idle`|2 The user is idle (i.e., away from keyboard or has been inactive for a certain amount of time).|
+|`Discord_UserStatus_DoNotDisturb`|3 The user is in "do not disturb" mode, indicating that they do not want to be disturbed or receive notifications.|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# Discord_PremiumType
+
+**Discord Enum:** [PremiumType Enum](https://discord.com/developers/docs/game-sdk/users#data-models-premiumtype-enum)
+
+The PremiumType enum describes the type of Nitro subscription a user has. It has the following values and descriptions:
+
+These constants are referenced by the following functions:
+
+* [Discord_Users_GetCurrentUserPremiumType](users#discord_users_getcurrentuserpremiumtype)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Discord_PremiumType_None`|0 Not a Nitro subscriber|
+|`Discord_PremiumType_Tier1`|1 Nitro Classic subscriber|
+|`Discord_PremiumType_Tier2`|2 Nitro subscriber|
+|`Discord_PremiumType_Tier3`|3 Nitro Basic subscriber (formerly Nitro)|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# User
+
+**Discord Struct:** [User Structure](https://discord.com/developers/docs/resources/user#user-object-user-structure)
+
+This struct stores information about a Discord user.
+
+This struct is referenced by the following functions:
+
+* [Discord_Users_GetCurrentUser](users#discord_users_getcurrentuser)
+* [Discord_Users_GetUser](users#discord_users_getuser)
+
+This struct is referenced by the following structs:
+
+* [Relationship](relationships#relationship)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|userId|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique ID assigned to the user by Discord.|
+|username|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The username of the user, which is the name displayed on their profile and in chat messages.|
+|discriminator|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The four-digit number that appears after the username, used to distinguish between users with the same username.|
+|avatar|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The hash of the user's avatar image.|
+|bot|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A boolean value indicating whether the user is a bot account or a human user.|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# Presence
+
+**Discord Struct:** [Presence Struct](https://discord.com/developers/docs/game-sdk/relationships#data-models-presence-struct)
 
 The Presence struct contains information about a user's current online status and activity.
 
-|Field|Type|Description|
-|---|---|---|
-|Status|[UserStatus](#discord_userstatus)|The user's current online status.|
-|Activity|[Activity](Activities#activity)|The user's current activity, if any.|
+This struct is referenced by the following structs:
 
-<br />
-<br />
+* [Relationship](relationships#relationship)
 
-# Async Event Types
+<br>
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+|Member|Type|Description|
+|----|----|----|
+|Status|[Discord_UserStatus](users#discord_userstatus)|The user's current online status.|
+|Activity|[Activity](activities#activity)|The user's current activity, if any.|
 
-## Discord_Users_GetUser
-
-|Key|Datatype|Description|
-|---|---|---|
-|result|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Result code of the async request|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|"Discord_User_GetUser"|
-|user|[User](Structures#user)|The user data|
-
-<br />
-<br />
-
----
-
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
-
-## Discord_Users_OnCurrentUserUpdate
-
-This async event is triggered whenever the user struct of the currently connected user changes.
-
-They may have changed their avatar, username, or something else.
-
-|Key|Datatype|Description|
-|---|---|---|
-|result|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Result code of the async request|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|"Discord_Users_OnCurrentUserUpdate"|
-
-<br />
-<br />
-
-# Constants
-
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
-
-## Discord_UserStatus
-
-The Status enum represents the online status of a user on Discord, including *Online*, *Offline*, *Idle*, and *DoNotDisturb*.
-
-|Constant|Value|Description|
-|---|---|---|
-|Discord_UserStatus_Offline|0|The user is offline.|
-|Discord_UserStatus_Online|1|The user is online.|
-|Discord_UserStatus_Idle|2|The user is idle (i.e., away from keyboard or has been inactive for a certain amount of time).|
-|Discord_UserStatus_DoNotDisturb|3|The user is in "do not disturb" mode, indicating that they do not want to be disturbed or receive notifications.|
-
-<br />
-<br />
-
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
-
-## Discord_PremiumType
-
-The PremiumType enum describes the type of Nitro subscription a user has. It has the following values and descriptions: 
-
-|Constant|Value|Description|
-|---|---|---|
-|Discord_PremiumType_None|0|Not a Nitro subscriber|
-|Discord_PremiumType_Tier1|1|Nitro Classic subscriber|
-|Discord_PremiumType_Tier2|2|Nitro subscriber|
-|Discord_PremiumType_Tier3|3|Nitro Basic subscriber (formerly Nitro)|
-
-<br />
-<br />
+<br>
