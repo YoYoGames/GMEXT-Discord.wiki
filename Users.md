@@ -2,7 +2,7 @@
 
 # **Users**
 
-**Discord SDK:** [Users](https://discord.com/developers/docs/game-sdk/users)
+**Discord SDK:** [Users](https://discord.com/developers/docs/developer-tools/game-sdk#users)
 
 ## Functions
 
@@ -35,7 +35,7 @@ This module includes a set of predefined constants that can be utilized for vari
 
 # Discord_Users_GetCurrentUser
 
-**Discord Function:** [GetCurrentUser](https://discord.com/developers/docs/game-sdk/users#getcurrentuser)
+**Discord Function:** [GetCurrentUser](https://discord.com/developers/docs/developer-tools/game-sdk#getcurrentuser)
 
 This function fetches information about the currently connected user account.
 
@@ -79,7 +79,7 @@ discriminator = _struct.discriminator;
 
 # Discord_Users_GetCurrentUserPremiumType
 
-**Discord Function:** [GetCurrentUserPremiumType](https://discord.com/developers/docs/game-sdk/users#getcurrentuserpremiumtype)
+**Discord Function:** [GetCurrentUserPremiumType](https://discord.com/developers/docs/developer-tools/game-sdk#getcurrentuserpremiumtype)
 
 This function gets the [Discord_PremiumType](users#discord_premiumtype) for the currently connected user.
 
@@ -132,7 +132,7 @@ switch(Discord_User_GetCurrentUserPremiumType())
 
 # Discord_Users_GetUser
 
-**Discord Function:** [GetUser](https://discord.com/developers/docs/game-sdk/users#getuser)
+**Discord Function:** [GetUser](https://discord.com/developers/docs/developer-tools/game-sdk#getuser)
 
 This function gets user information for a given ID.
 
@@ -254,7 +254,7 @@ The code sample above will update the current user's username.
 
 # Discord_UserStatus
 
-**Discord Enum:** [Status Enum](https://discord.com/developers/docs/game-sdk/relationships#data-models-status-enum)
+**Discord Enum:** [Status Enum](https://github.com/discord/discord-api-docs/blob/legacy-gamesdk/docs/game_sdk/Relationships.md#status-enum)
 
 The Status enum represents the online status of a user on Discord.
 
@@ -279,7 +279,7 @@ These constants are referenced by the following structs:
 
 # Discord_PremiumType
 
-**Discord Enum:** [PremiumType Enum](https://discord.com/developers/docs/game-sdk/users#data-models-premiumtype-enum)
+**Discord Enum:** [PremiumType Enum](https://discord.com/developers/docs/developer-tools/game-sdk#premiumtype-enum)
 
 The PremiumType enum describes the type of Nitro subscription a user has. It has the following values and descriptions:
 
@@ -304,7 +304,7 @@ These constants are referenced by the following functions:
 
 # User
 
-**Discord Struct:** [User Structure](https://discord.com/developers/docs/resources/user#user-object-user-structure)
+**Discord Struct:** [User Structure](https://discord.com/developers/docs/developer-tools/game-sdk#user-struct)
 
 This struct stores information about a Discord user.
 
@@ -335,7 +335,7 @@ This struct is referenced by the following structs:
 
 # Presence
 
-**Discord Struct:** [Presence Struct](https://discord.com/developers/docs/game-sdk/relationships#data-models-presence-struct)
+**Discord Struct:** [Presence Struct](https://github.com/discord/discord-api-docs/blob/legacy-gamesdk/docs/game_sdk/Relationships.md#presence-struct)
 
 The Presence struct contains information about a user's current online status and activity.
 

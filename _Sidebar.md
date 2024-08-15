@@ -5,5 +5,5 @@
   * ### [Overlay](overlay)
   * ### [Users](users)
   * ### [Activities](activities)
-  * ### [Relationships](relationships)
-  * ### [Images](images)
+  * ### [Relationships](relationships) (deprecated)
+  * ### [Images](images) (deprecated)

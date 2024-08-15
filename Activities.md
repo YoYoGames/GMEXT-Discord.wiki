@@ -2,6 +2,8 @@
 
 # **Activities**
 
+**Discord SDK:** [Activities](https://discord.com/developers/docs/developer-tools/game-sdk#activities)
+
 ## Functions
 
 This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
@@ -39,7 +41,7 @@ This module includes a set of predefined constants that can be utilized for vari
 
 # Discord_Activities_UpdateActivity
 
-**Discord Function:** [UpdateActivity](https://discord.com/developers/docs/game-sdk/activities#updateactivity)
+**Discord Function:** [UpdateActivity](https://discord.com/developers/docs/developer-tools/game-sdk#updateactivity)
 
 This function sets a user's presence in Discord to a new activity.
 
@@ -129,7 +131,7 @@ The code above matches the response against the correct event **type** and log
 
 # Discord_Activities_AcceptInvite
 
-**Discord Function:** [AcceptInvite](https://discord.com/developers/docs/game-sdk/activities#acceptinvite)
+**Discord Function:** [AcceptInvite](https://discord.com/developers/docs/developer-tools/game-sdk#acceptinvite)
 
 This function accepts a game invitation from a given userId.
 
@@ -187,7 +189,7 @@ Discord_Activities_AcceptInvite(userId);
 
 # Discord_Activities_ClearActivity
 
-**Discord Function:** [ClearActivity](https://discord.com/developers/docs/game-sdk/activities#clearactivity)
+**Discord Function:** [ClearActivity](https://discord.com/developers/docs/developer-tools/game-sdk#clearactivity)
 
 This function clears a user's presence in Discord to make it show nothing.
 
@@ -241,7 +243,7 @@ Discord_Activities_ClearActivity();
 
 # Discord_Activities_SendInvite
 
-**Discord Function:** [SendInvite](https://discord.com/developers/docs/game-sdk/activities#sendinvite)
+**Discord Function:** [SendInvite](https://discord.com/developers/docs/developer-tools/game-sdk#sendinvite)
 
 This function sends a game invite to a given user. If you do not have a valid activity with all the required fields, this call will error. See [Activity Action Field Requirements](https://discord.com/developers/docs/game-sdk/activities#activity-action-field-requirements) for the fields required to have join and spectate invites function properly.
 
@@ -301,7 +303,7 @@ Discord_Activities_SendInvite(otherUserId, Discord_ActivityActionType_Join, "Com
 
 # Discord_Activities_SendRequestReply
 
-**Discord Function:** [SendRequestReply](https://discord.com/developers/docs/game-sdk/activities#sendrequestreply)
+**Discord Function:** [SendRequestReply](https://discord.com/developers/docs/developer-tools/game-sdk#sendrequestreply)
 
 This function sends a reply to an Ask to Join request.
 
@@ -360,7 +362,7 @@ Discord_Activities_SendRequestReply(otherUserId, Discord_ActivityJoinRequestRepl
 
 # Discord_ActivityType
 
-**Discord Enum:** [ActivityType Enum](https://discord.com/developers/docs/game-sdk/activities#data-models-activitytype-enum)
+**Discord Enum:** [ActivityType Enum](https://discord.com/developers/docs/developer-tools/game-sdk#activitytype-enum)
 
 This represents the type of a user activity and is to be used with [`Discord_Activities_UpdateActivity`](#discord_activities_updateactivity).
 
@@ -383,7 +385,7 @@ This represents the type of a user activity and is to be used with [`Discord_Act
 
 # Discord_ActivityActionType
 
-**Discord Enum:** [ActivityActionType Enum](https://discord.com/developers/docs/game-sdk/activities#data-models-activityactiontype-enum)
+**Discord Enum:** [ActivityActionType Enum](https://discord.com/developers/docs/developer-tools/game-sdk#activityactiontype-enum)
 
 This represents the type of activity action and is to be used with [`Discord_Overlay_OpenActivityInvite`](Overlay#discord_overlay_openactivityinvite).
 
@@ -407,7 +409,7 @@ These constants are referenced by the following functions:
 
 # Discord_ActivityJoinRequestReply
 
-**Discord Enum:** [ActivityJoinRequestReply Enum](https://discord.com/developers/docs/game-sdk/activities#data-models-activityjoinrequestreply-enum)
+**Discord Enum:** [ActivityJoinRequestReply Enum](https://discord.com/developers/docs/developer-tools/game-sdk#activityjoinrequestreply-enum)
 
 This enum provides options for how to respond to a user's request to join an activity.
 
@@ -431,7 +433,7 @@ These constants are referenced by the following functions:
 
 # Activity
 
-**Discord Struct:** [Activity Struct](https://discord.com/developers/docs/game-sdk/activities#data-models-activity-struct)
+**Discord Struct:** [Activity Struct](https://discord.com/developers/docs/developer-tools/game-sdk#activity-struct)
 
 The `Activity` struct contains information about a user's current activity, including the application ID, name of the application, current party status, what the player is currently doing, timestamps, assets to display on the player's profile, party information, and secret passwords for joining and spectating the player's game.
 
@@ -465,7 +467,7 @@ This struct is referenced by the following structs:
 
 # ActivityTimestamps
 
-**Discord Struct:** [ActivityTimestamps Struct](https://discord.com/developers/docs/game-sdk/activities#data-models-activitytimestamps-struct)
+**Discord Struct:** [ActivityTimestamps Struct](https://discord.com/developers/docs/developer-tools/game-sdk#activitytimestamps-struct)
 
 The `ActivityTimestamps` struct is used to create elapsed/remaining timestamps on a player's profile. It contains two fields: `startTimestamp` and `endTimestamp`, both of which are Unix timestamps.
 
@@ -488,7 +490,7 @@ This struct is referenced by the following structs:
 
 # ActivityAssets
 
-**Discord Struct:** [ActivityAssets Struct](https://discord.com/developers/docs/game-sdk/activities#data-models-activityassets-struct)
+**Discord Struct:** [ActivityAssets Struct](https://discord.com/developers/docs/developer-tools/game-sdk#activityassets-struct)
 
 The `ActivityAssets` struct contains assets to display on a player's profile, including both large and small images and corresponding hover text.
 
@@ -513,7 +515,7 @@ This struct is referenced by the following structs:
 
 # ActivityParty
 
-**Discord Struct:** [ActivityParty Struct](https://discord.com/developers/docs/game-sdk/activities#data-models-activityparty-struct)
+**Discord Struct:** [ActivityParty Struct](https://discord.com/developers/docs/developer-tools/game-sdk#activityparty-struct)
 
 The `ActivityParty` struct contains information about the player's party, including a unique identifier and party size.
 
@@ -536,7 +538,7 @@ This struct is referenced by the following structs:
 
 # PartySize
 
-**Discord Struct:** [PartySize Struct](https://discord.com/developers/docs/game-sdk/activities#data-models-partysize-struct)
+**Discord Struct:** [PartySize Struct](https://discord.com/developers/docs/developer-tools/game-sdk#partysize-struct)
 
 The `PartySize` struct contains information about the size of a party, including both the current size and maximum possible size.
 
@@ -559,7 +561,7 @@ This struct is referenced by the following structs:
 
 # ActivitySecrets
 
-**Discord Struct:** [ActivitySecrets Struct](https://discord.com/developers/docs/game-sdk/activities#data-models-activitysecrets-struct)
+**Discord Struct:** [ActivitySecrets Struct](https://discord.com/developers/docs/developer-tools/game-sdk#activitysecrets-struct)
 
 The `ActivitySecrets` struct contains secret passwords for joining and spectating the player's game, as well as a unique hash for the given match context.
 

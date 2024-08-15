@@ -2,6 +2,12 @@
 
 # **Images**
 
+**Discord SDK:** [Images](https://github.com/discord/discord-api-docs/blob/legacy-gamesdk/docs/game_sdk/Images.md)
+
+> [!WARNING]
+>
+>  The Game SDK's Images functionality has been deprecated by Discord.
+
 ## Functions
 
 This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
@@ -16,7 +22,7 @@ This module offers a collection of functions designed to address specific tasks 
 
 # Discord_Images_Fetch
 
-**Discord Function:** [Fetch](https://discord.com/developers/docs/game-sdk/images#fetch)
+**Discord Function:** [Fetch](https://github.com/discord/discord-api-docs/blob/legacy-gamesdk/docs/game_sdk/Images.md#fetch)
 
 This function prepares an image to later retrieve data about it.
 

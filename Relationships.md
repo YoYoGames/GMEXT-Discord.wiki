@@ -2,6 +2,12 @@
 
 # **Relationships**
 
+**Discord SDK:** [Relationships](https://github.com/discord/discord-api-docs/blob/legacy-gamesdk/docs/game_sdk/Relationships.md#relationships)
+
+> [!WARNING]
+>
+>  The Game SDK's Relationships functionality has been deprecated by Discord.
+
 ## Functions
 
 This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
@@ -31,7 +37,7 @@ This module includes a set of predefined constants that can be utilized for vari
 
 # Discord_Relationships_Filter
 
-**Discord Function:** [Filter](https://discord.com/developers/docs/game-sdk/relationships#filter)
+**Discord Function:** [Filter](https://github.com/discord/discord-api-docs/blob/legacy-gamesdk/docs/game_sdk/Relationships.md#filter)
 
 This function performs a query over the relationships of the current user selection only the ones that match the given type.
 
@@ -87,7 +93,7 @@ for(var a = 0 ; a < count ; a++)
 
 # Discord_Relationships_Count
 
-**Discord Function:** [Count](https://discord.com/developers/docs/game-sdk/relationships#count)
+**Discord Function:** [Count](https://github.com/discord/discord-api-docs/blob/legacy-gamesdk/docs/game_sdk/Relationships.md#count)
 
 This function gets the number of relationships that match your previous query.
 
@@ -139,7 +145,7 @@ for(var a = 0 ; a < count ; a++)
 
 # Discord_Relationships_Get
 
-**Discord Function:** [Get](https://discord.com/developers/docs/game-sdk/relationships#get)
+**Discord Function:** [Get](https://github.com/discord/discord-api-docs/blob/legacy-gamesdk/docs/game_sdk/Relationships.md#get)
 
 This function gets the relationship between the current user and a given user by ID.
 
@@ -189,7 +195,7 @@ discriminator = _struct.discriminator;
 
 # Discord_Relationships_GetAt
 
-**Discord Function:** [GetAt](https://discord.com/developers/docs/game-sdk/relationships#getat)
+**Discord Function:** [GetAt](https://github.com/discord/discord-api-docs/blob/legacy-gamesdk/docs/game_sdk/Relationships.md#getat)
 
 This function gets the relationship at a given index when iterating over a list of relationships.
 
@@ -250,7 +256,7 @@ for(var a = 0 ; a < count ; a++)
 
 # Discord_RelationshipType
 
-**Discord Function:** [RelationshipType Enum](https://discord.com/developers/docs/game-sdk/relationships#data-models-relationshiptype-enum)
+**Discord Function:** [RelationshipType Enum](https://github.com/discord/discord-api-docs/blob/legacy-gamesdk/docs/game_sdk/Relationships.md#relationshiptype-enum)
 
 These constants are referenced by the following functions:
 
@@ -279,7 +285,7 @@ These constants are referenced by the following structs:
 
 # Relationship
 
-**Discord Struct:** [Relationship Struct](https://discord.com/developers/docs/game-sdk/relationships#data-models-relationship-struct)
+**Discord Struct:** [Relationship Struct](https://github.com/discord/discord-api-docs/blob/legacy-gamesdk/docs/game_sdk/Relationships.md#relationship-struct)
 
 This struct contains information about the user with whom the connected user has a relationship. It includes the type of relationship with the user, the other user's presence and details on the other user.
 The details on the other user are stored in the `user` field, which holds a struct with: the username of the user (the name displayed on their profile and in chat messages), the `avatar` field (the URL of the user's avatar image), the `userId` field (the unique user ID assigned by Discord), the `bot` field (a boolean value indicating whether the user is a bot account or a human user) and the `discriminator` field (contains the four-digit number that appears after the username, used to distinguish between users with the same username).

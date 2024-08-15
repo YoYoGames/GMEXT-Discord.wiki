@@ -26,7 +26,7 @@ This module includes a set of predefined constants that can be utilized for vari
 
 # Discord_Core_Create
 
-**Discord Function:** [Core::Create](https://discord.com/developers/docs/game-sdk/discord#create)
+**Discord Function:** [Create](https://discord.com/developers/docs/developer-tools/game-sdk#create)
 
 This function initialises the Discord extension and returns whether this was successful.
 The `creationFlag` parameter determines if the Discord extension requires or doesn't require Discord to be running. If the optional `creationFlag` is set to `Discord_CreateFlags_Default` (the default value) and Discord is not running, it will:
@@ -80,7 +80,7 @@ if(!Discord_Core_Create(_applicationId, Discord_CreateFlags_Default))
 
 # Discord_Core_RunCallbacks
 
-**Discord Function:** [RunCallbacks](https://discord.com/developers/docs/game-sdk/discord#runcallbacks)
+**Discord Function:** [RunCallbacks](https://discord.com/developers/docs/developer-tools/game-sdk#runcallbacks)
 
 This function requests the extension instances to do work.
 
@@ -140,7 +140,7 @@ Discord_Core_RunCallbacks();
 
 # Discord_Result
 
-**Discord Enum:** [Result Enum](https://discord.com/developers/docs/game-sdk/discord#data-models-result-enum)
+**Discord Enum:** [Result Enum](https://discord.com/developers/docs/developer-tools/game-sdk#result-enum)
 
 <br>
 
@@ -156,7 +156,7 @@ Discord_Core_RunCallbacks();
 
 # Discord_CreateFlags
 
-**Discord Enum:** [CreateFlags Enum](https://discord.com/developers/docs/game-sdk/discord#data-models-createflags-enum)
+**Discord Enum:** [CreateFlags Enum](https://discord.com/developers/docs/developer-tools/game-sdk#createflags-enum)
 
 These constants are referenced by the following functions:
 

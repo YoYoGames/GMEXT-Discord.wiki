@@ -2,7 +2,7 @@
 
 # **Overlay**
 
-**Discord SDK:** [Overlay](https://discord.com/developers/docs/game-sdk/overlay)
+**Discord SDK:** [Overlay](https://discord.com/developers/docs/developer-tools/game-sdk#overlay)
 
 ## Functions
 
@@ -23,7 +23,7 @@ This module offers a collection of functions designed to address specific tasks 
 
 # Discord_Overlay_OpenActivityInvite
 
-**Discord Function:** [OpenActivityInvite](https://discord.com/developers/docs/game-sdk/overlay#openactivityinvite)
+**Discord Function:** [OpenActivityInvite](https://discord.com/developers/docs/developer-tools/game-sdk#openactivityinvite)
 
 This function opens the overlay modal for sending game invitations to users, channels, and servers. If you do not have a valid activity with all the required fields, this call will error. See [Activity Action Field Requirements](https://discord.com/developers/docs/game-sdk/activities#activity-action-field-requirements) for the fields required to have join and spectate invites function properly.
 
@@ -84,7 +84,7 @@ The code above matches the response against the correct event **type** and log
 
 # Discord_Overlay_IsEnabled
 
-**Discord Function:** [IsEnabled](https://discord.com/developers/docs/game-sdk/overlay#isenabled)
+**Discord Function:** [IsEnabled](https://discord.com/developers/docs/developer-tools/game-sdk#isenabled)
 
 This function checks whether the user has the overlay enabled or disabled. If the overlay is disabled, all the functionality in this manager will still work. The calls will instead focus the Discord client and show the modal there instead.
 
@@ -124,7 +124,7 @@ var _overlay_is_enabled = Discord_Overlay_IsEnabled();
 
 # Discord_Overlay_IsLocked
 
-**Discord Function:** [IsLocked](https://discord.com/developers/docs/game-sdk/overlay#islocked)
+**Discord Function:** [IsLocked](https://discord.com/developers/docs/developer-tools/game-sdk#islocked)
 
 This function checks if the overlay is currently locked or unlocked.
 
@@ -164,7 +164,7 @@ var _overlay_is_locked = Discord_Overlay_IsLocked();
 
 # Discord_Overlay_OpenGuildInvite
 
-**Discord Function:** [OpenGuildInvite](https://discord.com/developers/docs/game-sdk/overlay#openguildinvite)
+**Discord Function:** [OpenGuildInvite](https://discord.com/developers/docs/developer-tools/game-sdk#openguildinvite)
 
 This function opens the overlay modal for joining a Discord guild, given its invite code.
 
@@ -238,7 +238,7 @@ The code above matches the response against the correct event **type** and log
 
 # Discord_Overlay_OpenVoiceSettings
 
-**Discord Function:** [OpenVoiceSettings](https://discord.com/developers/docs/game-sdk/overlay#openvoicesettings)
+**Discord Function:** [OpenVoiceSettings](https://discord.com/developers/docs/developer-tools/game-sdk#openvoicesettings)
 
 This function opens the overlay widget for voice settings for the currently connected application. These settings are unique to each user within the context of your application. That means that a user can have different favorite voice settings for each of their games!
 
@@ -310,7 +310,7 @@ The code above matches the response against the correct event **type** and log
 
 # Discord_Overlay_SetLocked
 
-**Discord Function:** [SetLocked](https://discord.com/developers/docs/game-sdk/overlay#setlocked)
+**Discord Function:** [SetLocked](https://discord.com/developers/docs/developer-tools/game-sdk#setlocked)
 
 This function locks or unlocks input in the overlay. Calling `Discord_Overlay_SetLocked(true)` will also close any modals in the overlay or in-app from things like IAP purchase flows and disallow input.
 
