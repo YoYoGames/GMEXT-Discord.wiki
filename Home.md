@@ -1,31 +1,18 @@
 <a id="top"></a>
 
-# **Discord**
+# **Discord Social**
 
-Welcome to the Discord extension wiki!
+This is the Discord Social extension, which allows you to add the functionality of the [Discord Social SDK](https://discord.com/developers/docs/social-sdk/index.html) to your GameMaker game.
 
-On this wiki you can find the reference for the Discord extension for GameMaker and a guide to get started with it.
-
-> [!WARNING]
->
->  This Discord extension currently still uses the legacy [Game SDK](https://discord.com/developers/docs/developer-tools/game-sdk), which has been replaced by a [REST API](https://discord.com/developers/docs/reference). Several parts of functionality have been deprecated by Discord and may or may not work. See [https://discord.com/developers/docs/developer-tools/game-sdk](discord.com/developers/docs/developer-tools/game-sdk) for what's supported and what's no longer supported.
-
-## Guides
-
-These are the guides for the Discord extension:
-
-* [Quick Start Guide](Quick_Start_Guide)
+> See: [Discord Social SDK Overview](https://docs.discord.com/developers/discord-social-sdk/overview)
 
 ## Modules
 
-The following are the modules of the Discord extension:
+These are the modules of the Discord Social extension:
 
-* [Core](core)
-* [Overlay](overlay)
-* [Users](users)
-* [Activities](activities)
-* [Relationships](relationships)
-* [Images](images)
+* [General](general)
+* [Client](client)
+* [Call](call)
 
 <br>
 
